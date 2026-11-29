@@ -1,12 +1,5 @@
 {
-  "active_url": "https://blazelightbasepiy4xi.onrender.com",
-  "active_service_id": "srv-dbddist9fdbs73aoq4tg",
-  "sites": [
-    {
-      "service_id": "srv-dbddist9fdbs73aoq4tg",
-      "name": "blazelightbasepiy4xi",
-      "url": "https://blazelightbasepiy4xi.onrender.com",
-      "created_at": "2026-10-23T03:50:16+00:00"
-    }
-  ]
+  "active_url": null,
+  "active_service_id": null,
+  "sites": []
 }
