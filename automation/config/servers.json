@@ -1,46 +1,11 @@
 {
   "servers": [
     {
-      "name": "engeiforlife",
-      "domain": "engeiforlife.com",
-      "host": "108.61.216.124",
-      "ssh_user": "root",
-      "redis_key": "engeiforlife:branch2:url"
-    },
-    {
-      "name": "yogazukan",
-      "domain": "yogazukan.com",
-      "host": "45.63.94.122",
-      "ssh_user": "root",
-      "redis_key": "yogazukan:branch2:url"
-    },
-    {
-      "name": "sushicold",
-      "domain": "sushicold.com",
-      "host": "45.32.133.240",
-      "ssh_user": "root",
-      "redis_key": "sushicold:branch2:url"
-    },
-    {
       "name": "chapath",
       "domain": "chapath.com",
       "host": "216.128.136.92",
       "ssh_user": "root",
       "redis_key": "chapath:branch2:url"
-    },
-    {
-      "name": "atlas-nomads",
-      "domain": "atlas-nomads.com",
-      "host": "45.77.191.30",
-      "ssh_user": "root",
-      "redis_key": "atlas-nomads:branch2:url"
-    },
-    {
-      "name": "primsvideo",
-      "domain": "primsvideo.com",
-      "host": "149.28.86.129",
-      "ssh_user": "root",
-      "redis_key": "primsvideo:branch2:url"
     }
   ],
   "render": {
