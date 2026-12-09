@@ -1,11 +1,11 @@
 {
   "servers": [
     {
-      "name": "chapath",
-      "domain": "chapath.com",
-      "host": "216.128.136.92",
+      "name": "sappari-shukan",
+      "domain": "sappari-shukan.com",
+      "host": "144.202.5.16",
       "ssh_user": "root",
-      "redis_key": "chapath:branch2:url"
+      "redis_key": "sappari-shukan:branch2:url"
     }
   ],
   "render": {
