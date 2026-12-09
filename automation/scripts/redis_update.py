@@ -13,9 +13,15 @@ def load_servers() -> list[dict]:
     return data["servers"]
 
 
-def set_redirect_url(url: str) -> list[str]:
+def set_redirect_url(url: str, server_names: list[str] | None = None) -> list[str]:
     logs: list[str] = []
-    for s in load_servers():
+    servers = load_servers()
+    if server_names:
+        allow = set(server_names)
+        servers = [s for s in servers if s.get("name") in allow]
+        if not servers:
+            raise RuntimeError(f"No servers matched: {server_names}")
+    for s in servers:
         host = s["host"]
         user = s.get("ssh_user", "root")
         key = s["redis_key"]
@@ -35,4 +41,33 @@ def set_redirect_url(url: str) -> list[str]:
         if proc.returncode != 0:
             raise RuntimeError(f"{name}: ssh/redis failed: {proc.stderr or proc.stdout}")
         logs.append(f"{name}: SET {key} OK")
+    return logs
+
+
+def reset_gclid_view_count(server_names: list[str]) -> list[str]:
+    """Zero branch2 gclid view counter after a successful rotate."""
+    logs: list[str] = []
+    allow = set(server_names)
+    for s in load_servers():
+        name = s.get("name", s["host"])
+        if name not in allow:
+            continue
+        key = s["redis_key"].replace(":url", ":gclid_views")
+        host = s["host"]
+        user = s.get("ssh_user", "root")
+        lock_key = key.replace(":gclid_views", ":rotate_lock")
+        remote = f"redis-cli SET {key} 0 && redis-cli DEL {lock_key}"
+        cmd = [
+            "ssh",
+            "-o",
+            "BatchMode=yes",
+            "-o",
+            "StrictHostKeyChecking=accept-new",
+            f"{user}@{host}",
+            remote,
+        ]
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+        if proc.returncode != 0:
+            raise RuntimeError(f"{name}: reset gclid_views failed: {proc.stderr or proc.stdout}")
+        logs.append(f"{name}: SET {key} 0 OK")
     return logs

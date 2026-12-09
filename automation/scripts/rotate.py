@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from lib_paths import SCHEDULE_PATH
-from redis_update import set_redirect_url
+from redis_update import reset_gclid_view_count, set_redirect_url
 from registry import add_site
 from render_api import (
     create_static_site,
@@ -32,6 +32,13 @@ def main() -> int:
     p.add_argument("--branch", default=None)
     p.add_argument("--build-command", default=None)
     p.add_argument("--publish-path", default=None)
+    p.add_argument(
+        "--server-name",
+        action="append",
+        dest="server_names",
+        metavar="NAME",
+        help="Only update Redis on these servers (automation/config/servers.json name)",
+    )
     args = p.parse_args()
 
     sched = load_schedule()
@@ -63,9 +70,14 @@ def main() -> int:
     print("Waiting for URL to respond (may take several minutes)…")
     wait_for_live_url(url)
 
-    print("Updating Redis on all servers…")
-    for line in set_redirect_url(url):
+    targets = args.server_names
+    label = ", ".join(targets) if targets else "all servers"
+    print(f"Updating Redis on {label}…")
+    for line in set_redirect_url(url, server_names=targets):
         print(line)
+    if targets:
+        for line in reset_gclid_view_count(targets):
+            print(line)
 
     add_site(sid, name, url)
     print(f"Done. Active redirect: {url}")
