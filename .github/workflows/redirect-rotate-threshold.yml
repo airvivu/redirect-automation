@@ -1,0 +1,63 @@
+name: Redirect — threshold (per server)
+
+on:
+  repository_dispatch:
+    types: [branch2-threshold]
+
+permissions:
+  contents: write
+
+jobs:
+  rotate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      - name: Install Python deps
+        run: pip install -r automation/scripts/requirements.txt
+
+      - name: Resolve server + repo
+        id: meta
+        run: |
+          SERVER="${{ github.event.client_payload.server_name }}"
+          if [ -z "$SERVER" ]; then echo "Missing server_name in client_payload"; exit 1; fi
+          echo "server_name=$SERVER" >> "$GITHUB_OUTPUT"
+          REPO=$(python3 - <<'PY'
+          import json, os, sys
+          server = os.environ["SERVER"]
+          data = json.load(open("automation/config/servers.json"))
+          sched = json.load(open("automation/schedule.json"))
+          repo = sched.get("github_repo") or ""
+          for s in data.get("servers", []):
+              if s.get("name") == server:
+                  repo = s.get("rotate_github_repo") or repo
+                  break
+          if not repo:
+              sys.exit("No github repo: set schedule.json github_repo or servers.json rotate_github_repo")
+          print(repo)
+          PY
+          )
+          echo "github_repo=$REPO" >> "$GITHUB_OUTPUT"
+        env:
+          SERVER: ${{ github.event.client_payload.server_name }}
+
+      - name: Create Render site + update Redis (one server)
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          RENDER_OWNER_ID: ${{ secrets.RENDER_OWNER_ID }}
+        run: |
+          python automation/scripts/rotate.py \
+            --repo "${{ steps.meta.outputs.github_repo }}" \
+            --server-name "${{ steps.meta.outputs.server_name }}"
+
+      - name: Commit registry
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add automation/sites-registry.json
+          git diff --staged --quiet || git commit -m "chore(automation): threshold rotate ${{ steps.meta.outputs.server_name }}"
+          git push
