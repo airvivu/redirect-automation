@@ -14,6 +14,7 @@ from redis_update import reset_gclid_view_count, set_redirect_url
 from registry import add_site
 from render_api import (
     create_static_site,
+    ensure_form_submit_rewrite,
     random_service_name,
     service_id,
     service_public_url,
@@ -64,6 +65,9 @@ def main() -> int:
     sid = service_id(created)
     url = service_public_url(created)
     print(f"Service id={sid} url={url}")
+
+    print("Setting /form/submit rewrite → formsubs…")
+    ensure_form_submit_rewrite(sid)
 
     print("Triggering deploy…")
     trigger_deploy(sid)

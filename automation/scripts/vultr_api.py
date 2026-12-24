@@ -9,7 +9,16 @@ import time
 from pathlib import Path
 from typing import Any
 
+import socket
+
 import requests
+
+try:
+    import urllib3.util.connection as _urllib3_connection
+
+    _urllib3_connection.allowed_gai_family = lambda: socket.AF_INET  # Vultr API IP allowlist is often IPv4-only
+except Exception:
+    pass
 
 API = "https://api.vultr.com/v2"
 _SCRIPT_DIR = Path(__file__).resolve().parent

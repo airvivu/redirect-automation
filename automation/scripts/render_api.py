@@ -102,6 +102,57 @@ def service_id(service: dict[str, Any]) -> str:
     raise RuntimeError(f"No service id in: {service}")
 
 
+def form_submit_rewrite_destination() -> str | None:
+    """Public URL for formsubs `/submit` (from automation/config/form-submit-backend.json)."""
+    path = CONFIG_DIR / "form-submit-backend.json"
+    if not path.is_file():
+        return None
+    data = json.loads(path.read_text())
+    host = (data.get("backend_host") or "").strip()
+    if not host:
+        url = (data.get("backend_url") or "").strip()
+        host = url.replace("https://", "").replace("http://", "").split("/")[0]
+    if not host:
+        return None
+    return f"https://{host}/submit"
+
+
+def ensure_form_submit_rewrite(service_id: str) -> None:
+    """Proxy POST /form/submit on a Render static site to the formsubs web service."""
+    dest = form_submit_rewrite_destination()
+    if not dest:
+        return
+    existing: list[dict[str, str]] = []
+    r = requests.get(f"{API}/services/{service_id}/routes", headers=_headers(), timeout=60)
+    if r.status_code == 200:
+        for item in r.json():
+            route = item.get("route") if isinstance(item, dict) else None
+            if not isinstance(route, dict):
+                route = item if isinstance(item, dict) else {}
+            if route.get("source") == "/form/submit":
+                continue
+            if route.get("type") and route.get("source") and route.get("destination"):
+                existing.append(
+                    {
+                        "type": route["type"],
+                        "source": route["source"],
+                        "destination": route["destination"],
+                    }
+                )
+    rules: list[dict[str, str]] = [
+        {"type": "rewrite", "source": "/form/submit", "destination": dest},
+        *existing,
+    ]
+    r = requests.put(
+        f"{API}/services/{service_id}/routes",
+        headers={**_headers(), "Content-Type": "application/json"},
+        json=rules,
+        timeout=60,
+    )
+    if r.status_code >= 400:
+        raise RuntimeError(f"Render routes PUT failed {r.status_code}: {r.text}")
+
+
 def trigger_deploy(service_id: str) -> None:
     r = requests.post(
         f"{API}/services/{service_id}/deploys",
