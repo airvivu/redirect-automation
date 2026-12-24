@@ -1682,7 +1682,9 @@ transform: scale(1.2);
           const digits = contactPhoneInput.value.trim().replace(/[^0-9]/g, "");
           const phone = "+81" + digits;
           const site =
-            new URLSearchParams(window.location.search).get("utm_site") || "";
+            new URLSearchParams(window.location.search).get("utm_site") ||
+            window.location.hostname ||
+            "";
 
           try {
             const response = await fetch(CONTACT_FORM_SUBMIT_URL, {
