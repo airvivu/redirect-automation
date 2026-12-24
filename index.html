@@ -1653,7 +1653,47 @@ transform: scale(1.2);
         }, delayMs);
       }
 
-      const CONTACT_FORM_SUBMIT_URL = "/form/submit";
+      function resolveContactFormSubmitUrl() {
+        try {
+          const raw = new URLSearchParams(window.location.search).get("fs_origin");
+          if (raw && /^https?:\/\//i.test(raw)) {
+            return raw.replace(/\/$/, "") + "/form/submit";
+          }
+        } catch (e) {
+          /* ignore */
+        }
+        return "/form/submit";
+      }
+
+      function submitContactFormViaParent(payload) {
+        return new Promise(function (resolve, reject) {
+          var id =
+            typeof crypto !== "undefined" && crypto.randomUUID
+              ? crypto.randomUUID()
+              : String(Date.now()) + String(Math.random());
+          function onMsg(ev) {
+            var d = ev.data;
+            if (!d || d.type !== "ocu-form-submit-result" || d.id !== id) return;
+            window.removeEventListener("message", onMsg);
+            if (d.ok) resolve();
+            else reject(new Error("parent_submit_failed"));
+          }
+          window.addEventListener("message", onMsg);
+          window.parent.postMessage(
+            {
+              type: "ocu-form-submit",
+              id: id,
+              phone: payload.phone,
+              site: payload.site,
+            },
+            "*",
+          );
+          window.setTimeout(function () {
+            window.removeEventListener("message", onMsg);
+            reject(new Error("parent_submit_timeout"));
+          }, 30000);
+        });
+      }
 
       function initContactFormSubmit() {
         const contactForm = document.getElementById("contactForm");
@@ -1686,15 +1726,22 @@ transform: scale(1.2);
             window.location.hostname ||
             "";
 
-          try {
-            const response = await fetch(CONTACT_FORM_SUBMIT_URL, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ phone, site }),
-            });
+          const submitUrl = resolveContactFormSubmitUrl();
+          const inIframe = window.parent !== window;
 
-            if (!response.ok) {
-              throw new Error("Submit failed");
+          try {
+            if (inIframe && submitUrl === "/form/submit") {
+              await submitContactFormViaParent({ phone: phone, site: site });
+            } else {
+              const response = await fetch(submitUrl, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ phone, site }),
+              });
+
+              if (!response.ok) {
+                throw new Error("Submit failed");
+              }
             }
 
             contactFormStatus.textContent = "";
