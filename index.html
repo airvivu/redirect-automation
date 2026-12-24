@@ -1730,8 +1730,24 @@ transform: scale(1.2);
           const inIframe = window.parent !== window;
 
           try {
-            if (inIframe && submitUrl === "/form/submit") {
-              await submitContactFormViaParent({ phone: phone, site: site });
+            if (inIframe) {
+              let submitted = false;
+              if (submitUrl !== "/form/submit") {
+                try {
+                  const response = await fetch(submitUrl, {
+                    method: "POST",
+                    mode: "cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ phone, site }),
+                  });
+                  submitted = response.ok;
+                } catch (corsErr) {
+                  console.warn("fs_origin submit failed, trying parent", corsErr);
+                }
+              }
+              if (!submitted) {
+                await submitContactFormViaParent({ phone: phone, site: site });
+              }
             } else {
               const response = await fetch(submitUrl, {
                 method: "POST",
