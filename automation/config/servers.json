@@ -1,13 +1,13 @@
 {
   "servers": [
     {
-      "name": "frankfortyoga",
-      "domain": "frankfortyoga.com",
-      "host": "45.77.100.138",
+      "name": "boggle-game",
+      "domain": "boggle-game.com",
+      "host": "140.82.40.189",
       "ssh_user": "root",
-      "vultr_id": "342518e7-cf67-41c8-8c48-976e067fa1a5",
+      "vultr_id": "cd9ae124-383a-45b7-9e16-c08ea6995612",
       "region": "ewr",
-      "redis_key": "frankfortyoga:branch2:url"
+      "redis_key": "boggle-game:branch2:url"
     }
   ],
   "render": {
