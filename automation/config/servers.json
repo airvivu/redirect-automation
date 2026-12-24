@@ -1,11 +1,13 @@
 {
   "servers": [
     {
-      "name": "santafejapan",
-      "domain": "santafejapan.com",
-      "host": "140.82.60.169",
+      "name": "frankfortyoga",
+      "domain": "frankfortyoga.com",
+      "host": "45.77.100.138",
       "ssh_user": "root",
-      "redis_key": "santafejapan:branch2:url"
+      "vultr_id": "342518e7-cf67-41c8-8c48-976e067fa1a5",
+      "region": "ewr",
+      "redis_key": "frankfortyoga:branch2:url"
     }
   ],
   "render": {
