@@ -1,11 +1,11 @@
 {
   "servers": [
     {
-      "name": "sappari-shukan",
-      "domain": "sappari-shukan.com",
-      "host": "144.202.5.16",
+      "name": "santafejapan",
+      "domain": "santafejapan.com",
+      "host": "140.82.60.169",
       "ssh_user": "root",
-      "redis_key": "sappari-shukan:branch2:url"
+      "redis_key": "santafejapan:branch2:url"
     }
   ],
   "render": {
