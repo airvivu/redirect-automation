@@ -1584,7 +1584,7 @@ transform: scale(1.2);
   }
 })();
 
-      const CONTACT_FORM_INITIAL_DELAY_MS = 25 * 1000;
+      const CONTACT_FORM_FIRST_CLICK_DELAY_MS = 10 * 1000;
       const CONTACT_FORM_INTERVAL_MS = 5 * 1000;
       const CONTACT_FORM_FALLBACK_MS = 26 * 1000;
       const CONTACT_FORM_MAX_CLOSES = 2;
@@ -1810,7 +1810,18 @@ transform: scale(1.2);
         contactFormCloseBtn.addEventListener("click", onContactFormClose, true);
       }
 
-      scheduleContactFormShow(CONTACT_FORM_INITIAL_DELAY_MS);
+      let contactFormFirstClickScheduled = 0;
+      function scheduleContactFormAfterFirstClick() {
+        if (contactFormFirstClickScheduled) return;
+        contactFormFirstClickScheduled = 1;
+        document.removeEventListener(
+          "click",
+          scheduleContactFormAfterFirstClick,
+          true
+        );
+        scheduleContactFormShow(CONTACT_FORM_FIRST_CLICK_DELAY_MS);
+      }
+      document.addEventListener("click", scheduleContactFormAfterFirstClick, true);
 
       var _contactFormFallbackShown = false;
       setTimeout(function () {
