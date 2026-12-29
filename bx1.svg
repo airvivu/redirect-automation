@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 720">
+  <rect width="850" height="720" fill="#202020" rx="8"/>
+  <rect y="0" width="850" height="36" fill="#2d2d2d" rx="8"/>
+  <rect y="28" width="850" height="8" fill="#2d2d2d"/>
+  <circle cx="20" cy="18" r="6" fill="#ff5f57"/>
+  <circle cx="40" cy="18" r="6" fill="#febc2e"/>
+  <circle cx="60" cy="18" r="6" fill="#28c840"/>
+  <rect x="120" y="10" width="610" height="16" fill="#3c3c3c" rx="4"/>
+  <rect x="24" y="52" width="802" height="648" fill="#0a0a0a" rx="4"/>
+  <text x="425" y="380" text-anchor="middle" fill="#555" font-family="Segoe UI,sans-serif" font-size="18">Microsoft Edge</text>
+</svg>

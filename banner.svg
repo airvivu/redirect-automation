@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 80">
+  <style>
+    @keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: 0.55 } }
+    .bar { animation: pulse 1.2s ease-in-out infinite; }
+  </style>
+  <rect class="bar" width="560" height="80" fill="#c42b1c" rx="4"/>
+  <text x="280" y="48" text-anchor="middle" fill="#fff" font-family="Segoe UI,sans-serif" font-size="20" font-weight="700">THREAT DETECTED</text>
+</svg>
