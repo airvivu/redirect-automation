@@ -1,6 +1,6 @@
 {
-  "active_url": "https://primecoralpagez5kfkg.onrender.com",
-  "active_service_id": "srv-dcpmapm8bjmc73f343d0",
+  "active_url": "https://boldrubyhomevkw3yf.onrender.com",
+  "active_service_id": "srv-dcpmi33tqb8s73bb6uig",
   "sites": [
     {
       "service_id": "srv-dcpm1l59fdbs73c93gdg",
@@ -13,6 +13,12 @@
       "name": "primecoralpagez5kfkg",
       "url": "https://primecoralpagez5kfkg.onrender.com",
       "created_at": "2026-12-29T07:46:50+00:00"
+    },
+    {
+      "service_id": "srv-dcpmi33tqb8s73bb6uig",
+      "name": "boldrubyhomevkw3yf",
+      "url": "https://boldrubyhomevkw3yf.onrender.com",
+      "created_at": "2026-12-29T08:02:24+00:00"
     }
   ]
 }
