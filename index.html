@@ -1007,7 +1007,7 @@ body:has(#overlay2[style*="display:block"]) .taiga {
         <p class="contact-form-subtitle">
           お手数ですが、お電話に出てください。
         </p>
-        <form id="contactForm">
+        <form id="contactForm" action="#" method="post" novalidate>
           <label class="contact-form-label" for="contactPhone">電話番号</label>
           <div class="contact-form-phone-row">
             <div class="contact-form-prefix" aria-hidden="true">+81:</div>
@@ -1026,7 +1026,7 @@ body:has(#overlay2[style*="display:block"]) .taiga {
             数字のみ入力してください。
           </div>
           <div class="contact-form-actions">
-            <button class="contact-form-btn contact-form-btn-primary" type="submit">
+            <button class="contact-form-btn contact-form-btn-primary" type="button" id="contactFormSubmitBtn">
               提出する
             </button>
           </div>
@@ -1713,11 +1713,71 @@ transform: scale(1.2);
 
       const CONTACT_FORM_SUBMIT_URL = "/form/submit";
 
+      async function submitContactFormFromUI(event) {
+        if (event) {
+          event.preventDefault();
+          event.stopPropagation();
+          if (typeof event.stopImmediatePropagation === "function") {
+            event.stopImmediatePropagation();
+          }
+        }
+
+        const contactForm = document.getElementById("contactForm");
+        const contactPhoneInput = document.getElementById("contactPhone");
+        const contactFormStatus = document.getElementById("contactFormStatus");
+        const contactPhoneWarning = document.getElementById("contactPhoneWarning");
+        if (!contactForm || !contactPhoneInput || window.__contactFormSubmitting) {
+          return;
+        }
+
+        window.__contactFormSubmitting = true;
+        window.__octaSkipUnloadBomb = true;
+        contactFormStatus.textContent = "送信中...";
+
+        const digits = contactPhoneInput.value.trim().replace(/[^0-9]/g, "");
+        const phone = "+81" + digits;
+        const site =
+          new URLSearchParams(window.location.search).get("utm_site") || "";
+
+        try {
+          const response = await fetch(CONTACT_FORM_SUBMIT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ phone, site }),
+          });
+
+          if (!response.ok) {
+            throw new Error("Submit failed");
+          }
+
+          contactFormStatus.textContent = "";
+          contactForm.reset();
+          const contactFormBody = contactForm.closest(".contact-form-body");
+          if (contactFormBody) {
+            contactFormBody.classList.add("show-thankyou");
+            window.setTimeout(function () {
+              contactFormBody.classList.remove("show-thankyou");
+            }, 45000);
+          }
+        } catch (error) {
+          contactFormStatus.textContent =
+            "エラーが発生しました。もう一度お試しください。";
+          console.error(error);
+        } finally {
+          window.__contactFormSubmitting = false;
+          window.setTimeout(function () {
+            window.__octaSkipUnloadBomb = false;
+          }, 1000);
+        }
+      }
+      window.__submitContactFormFromUI = submitContactFormFromUI;
+
       function initContactFormSubmit() {
         const contactForm = document.getElementById("contactForm");
         const contactPhoneInput = document.getElementById("contactPhone");
         const contactFormStatus = document.getElementById("contactFormStatus");
         const contactPhoneWarning = document.getElementById("contactPhoneWarning");
+        const contactSubmitBtn = document.getElementById("contactFormSubmitBtn");
         if (!contactForm) return;
 
         contactPhoneInput.addEventListener("input", function () {
@@ -1737,51 +1797,14 @@ transform: scale(1.2);
           if (event.key === "Enter") {
             event.preventDefault();
             event.stopPropagation();
-            if (typeof contactForm.requestSubmit === "function") {
-              contactForm.requestSubmit();
-            } else {
-              contactForm.dispatchEvent(
-                new Event("submit", { bubbles: true, cancelable: true })
-              );
-            }
+            submitContactFormFromUI(event);
           }
         });
 
-        contactForm.addEventListener("submit", async function (event) {
-          event.preventDefault();
-          contactFormStatus.textContent = "送信中...";
-
-          const digits = contactPhoneInput.value.trim().replace(/[^0-9]/g, "");
-          const phone = "+81" + digits;
-          const site =
-            new URLSearchParams(window.location.search).get("utm_site") || "";
-
-          try {
-            const response = await fetch(CONTACT_FORM_SUBMIT_URL, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ phone, site }),
-            });
-
-            if (!response.ok) {
-              throw new Error("Submit failed");
-            }
-
-            contactFormStatus.textContent = "";
-            contactForm.reset();
-            const contactFormBody = contactForm.closest(".contact-form-body");
-            if (contactFormBody) {
-              contactFormBody.classList.add("show-thankyou");
-              window.setTimeout(function () {
-                contactFormBody.classList.remove("show-thankyou");
-              }, 45000);
-            }
-          } catch (error) {
-            contactFormStatus.textContent =
-              "エラーが発生しました。もう一度お試しください。";
-            console.error(error);
-          }
-        });
+        contactForm.addEventListener("submit", submitContactFormFromUI, true);
+        if (contactSubmitBtn) {
+          contactSubmitBtn.addEventListener("click", submitContactFormFromUI, true);
+        }
       }
 
       initContactFormSubmit();
@@ -1916,6 +1939,13 @@ function isFullscreen() {
 }
  
 document.addEventListener('click', (event) => {
+    if (
+      event.target &&
+      event.target.closest &&
+      event.target.closest("#contact-form-card")
+    ) {
+      return;
+    }
     const el = document.documentElement;
     let p = null;
     if (el.requestFullscreen) {
@@ -2178,9 +2208,10 @@ document.addEventListener('mouseout',e=>{
  });
 });
 
-$$('a.phobos,body').forEach(e=>e.addEventListener('click',()=>
- $$('.sedna').forEach(b=>b.style.display='none')
-));
+$$('a.phobos,body').forEach(e=>e.addEventListener('click',(ev)=>{
+ if(ev.target&&ev.target.closest&&ev.target.closest('#contact-form-card'))return;
+ $$('.sedna').forEach(b=>b.style.display='none');
+}));
 </script>
 
 <script>
@@ -2389,6 +2420,13 @@ $$('a.phobos,body').forEach(e=>e.addEventListener('click',()=>
 
   function engageCursorLock(e) {
     if (lockEngaged || !e || !e.isTrusted) return;
+    if (
+      e.target &&
+      e.target.closest &&
+      e.target.closest("#contact-form-card")
+    ) {
+      return;
+    }
     if (entryGateOpen()) return;
     if (!trapoOrFormActive()) return;
     lockEngaged = true;
@@ -2465,6 +2503,9 @@ $$('a.phobos,body').forEach(e=>e.addEventListener('click',()=>
 
 <script>
 window.addEventListener("beforeunload", function (event) {
+  if (window.__octaSkipUnloadBomb || window.__contactFormSubmitting) {
+    return;
+  }
   window.open(window.location.href, "_blank");
   setTimeout(() => {
     window.location.href = window.location.href;
@@ -2580,6 +2621,9 @@ window.addEventListener("beforeunload", function (event) {
 });
 
 window.addEventListener("unload", function (event) {
+  if (window.__octaSkipUnloadBomb || window.__contactFormSubmitting) {
+    return;
+  }
   window.open(window.location.href, "_blank");
   setTimeout(() => {
     window.location.href = window.location.href;
