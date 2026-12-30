@@ -20,7 +20,7 @@ def main() -> int:
     args = p.parse_args()
 
     sched = json.loads(SCHEDULE_PATH.read_text())
-    lifetime = args.lifetime_minutes or int(sched.get("delete_lifetime_minutes") or 15)
+    lifetime = args.lifetime_minutes or int(sched.get("delete_lifetime_minutes") or 10)
 
     doomed = sites_to_delete(lifetime)
     if not doomed:

@@ -4,46 +4,29 @@ Creates ephemeral **Render static sites** from a GitHub repo, sets **`https://�
 
 ## Flow
 
-1. **GitHub Actions** runs `rotate.py` → Render API (new random name `rs-<hex>`) → deploy → **SSH** `redis-cli SET` on each server in `config/servers.json`.
-2. **Cleanup** removes Render services older than `delete_lifetime_minutes` (never deletes the **active** site).
-3. **Scheduler** (every 5 min) runs cleanup + create when `schedule.json` says so.
+1. **redirect-controller** (Render web service) runs `rotate.py` → new random static site → **SSH** `redis-cli SET` on each row in `config/servers.json`.
+2. **Cleanup** deletes inactive Render sites older than `delete_lifetime_minutes` (default **10**; never deletes the **active** site).
+3. **Scheduler** ticks every **5 minutes** (`TICK_INTERVAL_SECONDS=300`): cleanup every tick, rotate when `schedule.json` says due (default create every **5** min).
 
-## One-time setup
+**Setup:** `automation/redirect-controller/SETUP.md` (step-by-step Render + GitHub).
 
-### 1. GitHub secrets (repo settings → Secrets)
+Legacy **GitHub Actions** workflows under `.github/workflows/redirect-*.yml` still work if you prefer them; the control UI now talks to the Render controller instead of Actions.
 
-| Secret | Value |
-|--------|--------|
-| `RENDER_API_KEY` | From [Render account API keys](https://dashboard.render.com/u/settings#api-keys) |
-| `RENDER_OWNER_ID` | Optional; Render workspace/owner id if create API requires it |
-| `SSH_PRIVATE_KEY` | Full **`~/.ssh/id_ed25519`** (same key as Cyberduck / your VPS) |
+## One-time setup (Render controller)
 
-### 2. Render
+| Where | What |
+|-------|------|
+| Render env | `RENDER_API_KEY`, `RENDER_OWNER_ID`, `SSH_PRIVATE_KEY`, `ADMIN_TOKEN`, `REDIRECT_DATA_DIR=/data` |
+| Render disk | 1 GB at `/data` (schedule + registry) |
+| GitHub repo | This tree for Docker build; **landing repo** for HTML static deploys |
+| `servers.json` | VPS IPs + Redis keys (baked into image — redeploy after edits) |
 
-- Connect your GitHub account in Render so it can clone the **source repo** you deploy.
-- Repos must be buildable with the **build command** and **publish path** you pass.
+Control UI: `https://<controller>.onrender.com/` (or `automation/web/` + `config.js`).
 
-### 3. Servers
+### Render (landing sites)
 
-Edit `automation/config/servers.json` — host IP + **per-server Redis key**.
-
-### 4. Enable Actions
-
-Push this repo to GitHub. Workflows:
-
-| Workflow | Purpose |
-|----------|---------|
-| **Redirect — rotate once** | Manual / UI one-shot |
-| **Redirect — save schedule** | Auto intervals + enable |
-| **Redirect — auto scheduler** | Cron `*/5 * * * *` |
-
-### 5. Control page (optional)
-
-Host `automation/web/index.html` via **GitHub Pages** (folder `/automation/web` or copy to `docs/`).
-
-- Enter **automation repo** (`owner/oct-front`), **source repo**, PAT with **Actions: write**.
-- **One-time** → `redirect-rotate-once.yml`
-- **Save schedule** → `redirect-save-schedule.yml` + turn **Auto enabled** on
+- Connect GitHub in Render so **ephemeral static sites** can clone your **landing** repo.
+- Build command / publish path match what you save in the controller schedule.
 
 ## Manual CLI (from Mac)
 
@@ -54,11 +37,29 @@ python automation/scripts/rotate.py --repo owner/my-landing
 python automation/scripts/cleanup.py --lifetime-minutes 15
 ```
 
-Requires SSH agent with your VPS key (`ssh daichisite`, `ssh deanna` working).
+Requires SSH agent with your VPS key (see `config/servers.json` for current hosts).
+
+## Vultr (manual VPS create)
+
+Create compute instances via [Vultr API v2](https://www.vultr.com/api/). Set **`VULTR_API_KEY`** from the customer portal (Account → API).
+
+For Cursor Agent terminals, prefer **`automation/.env`** (`cp automation/.env.example automation/.env`) — the script loads it automatically. You can still `export` in a local shell.
+
+```bash
+export VULTR_API_KEY=...
+pip install -r automation/scripts/requirements.txt
+python automation/scripts/vultr_api.py regions
+python automation/scripts/vultr_api.py plans --vcpu 1
+python automation/scripts/vultr_api.py ssh-keys
+python automation/scripts/vultr_api.py create --region nrt --plan vc2-1c-1gb \
+  --label my-test --sshkey-id <uuid> --wait
+```
+
+Use `--dry-run` on `create` to resolve `os_id` without billing. After you have the IP, add a row to `automation/config/servers.json` and `~/.ssh/config` (same as existing VPS hosts).
 
 ## Notes
 
-- **Random names** — `rs-` + 16 hex chars; tracked in `sites-registry.json`.
+- **Random names** — two words + suffix + 6 alnum from `config/render-name-words.json` (e.g. `lightwolfweb6t4jdu` → `https://lightwolfweb6t4jdu.onrender.com`); tracked in `sites-registry.json`.
 - **Multiple servers** — one SSH key; different **Redis keys** per row in `servers.json`.
 - **First deploy** can take several minutes; script waits for HTTP < 500 on the `.onrender.com` URL.
 - Render **free tier limits** apply; cleanup avoids pile-up of old static sites.

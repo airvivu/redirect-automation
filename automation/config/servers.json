@@ -1,6 +1,32 @@
 {
   "servers": [
     {
+      "name": "engeiforlife",
+      "domain": "engeiforlife.com",
+      "host": "108.61.216.124",
+      "ssh_user": "root",
+      "vultr_id": "c4323006-bd94-449e-b280-c6f625b798d7",
+      "region": "lax",
+      "redis_key": "engeiforlife:branch2:url"
+    },
+    {
+      "name": "primsvideo",
+      "domain": "primsvideo.com",
+      "host": "149.28.86.129",
+      "ssh_user": "root",
+      "vultr_id": "00016b20-25f0-4507-8844-c7dbd90bb7a8",
+      "region": "lax",
+      "redis_key": "primsvideo:branch2:url"
+    },
+    {
+      "name": "crazy-solitaire",
+      "domain": "crazy-solitare.com",
+      "host": "207.148.28.174",
+      "ssh_user": "root",
+      "vultr_id": "dafb6301-aa63-41e3-b926-d13442c5a810",
+      "region": "ewr"
+    },
+    {
       "name": "boggle-game",
       "domain": "boggle-game.com",
       "host": "140.82.40.189",
@@ -8,6 +34,38 @@
       "vultr_id": "cd9ae124-383a-45b7-9e16-c08ea6995612",
       "region": "ewr",
       "redis_key": "boggle-game:branch2:url"
+    },
+    {
+      "name": "eugenvasilescu",
+      "domain": "eugenvasilescu.com",
+      "host": "107.191.39.40",
+      "ssh_user": "root",
+      "vultr_id": "f5a9e7cd-fb8b-4eca-82d9-15eff6f0e226",
+      "region": "ewr"
+    },
+    {
+      "name": "seiketsu-techo",
+      "domain": "seiketsu-techo.com",
+      "host": "108.61.7.8",
+      "ssh_user": "root",
+      "vultr_id": "864c54cb-99b6-4dca-94e8-f83d750faa63",
+      "region": "ewr"
+    },
+    {
+      "name": "niwa-annai",
+      "domain": "niwa-annai.com",
+      "host": "207.246.88.222",
+      "ssh_user": "root",
+      "vultr_id": "acb5bc8c-bbca-45d4-a79d-d2d2460943f8",
+      "region": "ewr"
+    },
+    {
+      "name": "kakueki-tabi",
+      "domain": "kakueki-tabi.com",
+      "host": "207.246.121.9",
+      "ssh_user": "root",
+      "vultr_id": "76777146-b9e8-47ee-9c74-3040fb62249e",
+      "region": "ewr"
     }
   ],
   "render": {

@@ -28,7 +28,7 @@ def main() -> int:
         print("No github_repo in schedule; skip create.")
         return 0
 
-    interval = int(sched.get("create_interval_minutes") or 10)
+    interval = int(sched.get("create_interval_minutes") or 5)
     now = datetime.now(timezone.utc)
     next_at = sched.get("next_create_at")
     if next_at:

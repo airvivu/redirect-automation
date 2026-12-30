@@ -10,7 +10,7 @@ from lib_paths import SCHEDULE_PATH
 
 def main() -> None:
     data = json.loads(SCHEDULE_PATH.read_text())
-    interval = int(data.get("create_interval_minutes") or 10)
+    interval = int(data.get("create_interval_minutes") or 5)
     now = datetime.now(timezone.utc).replace(microsecond=0)
     data["last_create_at"] = now.isoformat()
     data["next_create_at"] = (now + timedelta(minutes=interval)).isoformat()

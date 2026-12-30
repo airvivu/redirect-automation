@@ -1,0 +1,16 @@
+{
+  "name": "redirect-controller",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Render web service: rotate static sites + Redis, scheduler",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

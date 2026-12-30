@@ -3,151 +3,298 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Redirect rotation control</title>
+  <title>Redirect control</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet" />
   <style>
-    :root { font-family: system-ui, sans-serif; color: #111; background: #f6f7f9; }
-    body { max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
-    h1 { font-size: 1.35rem; }
-    label { display: block; margin-top: 0.75rem; font-size: 0.85rem; font-weight: 600; }
-    input, select, button { width: 100%; box-sizing: border-box; margin-top: 0.25rem; padding: 0.5rem; }
-    button { margin-top: 1rem; cursor: pointer; background: #111; color: #fff; border: none; border-radius: 6px; }
-    button.secondary { background: #444; }
-    .card { background: #fff; border-radius: 8px; padding: 1rem; margin: 1rem 0; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
-    .hint { font-size: 0.8rem; color: #555; margin-top: 0.5rem; }
-    .err { color: #b00020; font-size: 0.85rem; }
-    .ok { color: #0a7; font-size: 0.85rem; }
-    #log { white-space: pre-wrap; font-size: 0.8rem; background: #eee; padding: 0.75rem; border-radius: 6px; min-height: 3rem; }
+    :root {
+      --bg: #0f1419;
+      --surface: #1a222d;
+      --surface2: #232d3b;
+      --border: #2f3d4f;
+      --text: #e8eef4;
+      --muted: #8b9cb3;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --ok: #34d399;
+      --err: #f87171;
+      --warn: #fbbf24;
+      --radius: 12px;
+      font-family: "DM Sans", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(1200px 600px at 10% -10%, #1e3a5f 0%, transparent 55%),
+                  radial-gradient(900px 500px at 100% 0%, #312e81 0%, transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      padding: 1.25rem 1rem 2.5rem;
+    }
+    .shell { max-width: 1100px; margin: 0 auto; }
+    header { margin-bottom: 1.25rem; }
+    header h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 0.35rem; letter-spacing: -0.02em; }
+    header p { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.85rem; }
+    .pill {
+      font-size: 0.72rem;
+      padding: 0.35rem 0.65rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--muted);
+    }
+    .pill strong { color: var(--text); font-weight: 600; }
+
+    .split {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    @media (min-width: 900px) {
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
+        align-items: start;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .card:last-child { margin-bottom: 0; }
+    .card h2 {
+      margin: 0 0 1rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--muted); margin-bottom: 0.35rem; }
+    input, select {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      color: var(--text);
+      font: inherit;
+      margin-bottom: 0.85rem;
+    }
+    input:focus, select:focus { outline: 2px solid var(--accent); border-color: transparent; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .row2 > div { min-width: 0; }
+    .row2 label { margin-top: 0; }
+    .row2 select { margin-bottom: 0; }
+
+    button {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: none;
+      border-radius: 10px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s, background 0.15s, opacity 0.15s;
+    }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    button:active:not(:disabled) { transform: scale(0.98); }
+    button.primary { background: var(--accent); color: #fff; }
+    button.primary:hover:not(:disabled) { background: var(--accent-hover); }
+    button.ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); margin-top: 0.5rem; }
+    button.ghost:hover { color: var(--text); border-color: var(--muted); }
+    .btn-sm {
+      width: auto;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.78rem;
+      margin-top: 0.65rem;
+      border-radius: 8px;
+    }
+    .btn-sm.danger { background: rgba(248, 113, 113, 0.15); color: var(--err); border: 1px solid rgba(248, 113, 113, 0.35); }
+
+    .status {
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      display: none;
+    }
+    .status.show { display: block; }
+    .status.ok { background: rgba(52, 211, 153, 0.12); color: var(--ok); border: 1px solid rgba(52, 211, 153, 0.25); }
+    .status.err { background: rgba(248, 113, 113, 0.12); color: var(--err); border: 1px solid rgba(248, 113, 113, 0.25); }
+    .status.info { background: rgba(59, 130, 246, 0.12); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.25); }
+
+    .live-card {
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+      padding: 1rem;
+      background: var(--surface2);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 1rem;
+    }
+    .live-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-top: 0.25rem;
+      flex-shrink: 0;
+      background: var(--muted);
+    }
+    .live-dot.running { background: var(--accent); animation: pulse 1.2s ease infinite; }
+    .live-dot.ok { background: var(--ok); }
+    .live-dot.err { background: var(--err); }
+    .live-dot.idle { background: var(--muted); }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.5); }
+      50% { box-shadow: 0 0 0 6px rgba(59, 130, 246, 0); }
+    }
+    #liveTitle { font-weight: 600; font-size: 0.95rem; margin: 0 0 0.2rem; }
+    #liveDetail { margin: 0; font-size: 0.82rem; color: var(--muted); }
+
+    .active-banner {
+      padding: 0.65rem 0.85rem;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      border-radius: 8px;
+      font-size: 0.82rem;
+      margin-bottom: 1rem;
+    }
+    .active-banner a { color: var(--ok); word-break: break-all; }
+
+    .history-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+    .history-head h2 { margin: 0; }
+    .history-head button { width: auto; padding: 0.45rem 0.75rem; font-size: 0.78rem; }
+
+    #historyList { max-height: min(70vh, 640px); overflow-y: auto; padding-right: 0.25rem; }
+    .hist-item {
+      padding: 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 0.65rem;
+      background: var(--surface2);
+    }
+    .hist-item.active { border-color: rgba(52, 211, 153, 0.45); }
+    .hist-top { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .hist-name { font-weight: 600; font-size: 0.9rem; }
+    .badge {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.45rem;
+      border-radius: 4px;
+      background: rgba(52, 211, 153, 0.2);
+      color: var(--ok);
+    }
+    .hist-url { display: block; font-size: 0.8rem; color: #93c5fd; margin: 0.35rem 0; word-break: break-all; text-decoration: none; }
+    .hist-url:hover { text-decoration: underline; }
+    .hist-meta { font-size: 0.72rem; color: var(--muted); }
+    .hist-meta code { font-size: 0.7rem; }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+
+    details { margin-top: 0.5rem; }
+    details summary { cursor: pointer; color: var(--muted); font-size: 0.85rem; user-select: none; }
+    details[open] summary { margin-bottom: 0.75rem; }
+    .auth-ok { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--ok); margin-bottom: 0.75rem; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
   </style>
 </head>
 <body>
-  <h1>Render → Redis redirect control</h1>
-  <p class="hint">Triggers GitHub Actions in your repo. Needs a fine-grained PAT with <strong>Contents</strong> + <strong>Actions</strong> (read/write). Stored only in this browser (localStorage).</p>
+  <div class="shell">
+    <header>
+      <h1>Redirect control</h1>
+      <p>Render static sites → Redis on all VPS hosts. Schedule + history live on the <strong>redirect-controller</strong> service.</p>
+      <div class="pill-row" id="configPills"></div>
+    </header>
 
-  <div class="card">
-    <label>GitHub repo (owner/name)</label>
-    <input id="ghRepo" placeholder="myorg/my-static-landing" />
+    <div id="status" class="status" role="status"></div>
 
-    <label>GitHub repo for automation (owner/name)</label>
-    <input id="automationRepo" placeholder="myorg/oct-front" />
+    <div class="split">
+      <div class="col-left">
+        <div class="live-card" id="liveCard">
+          <span class="live-dot idle" id="liveDot"></span>
+          <div>
+            <p id="liveTitle">Ready</p>
+            <p id="liveDetail">Save ADMIN_TOKEN to load history.</p>
+          </div>
+        </div>
 
-    <label>GitHub PAT</label>
-    <input id="pat" type="password" placeholder="github_pat_..." />
-    <button type="button" class="secondary" id="savePat">Save token locally</button>
+        <div class="card">
+          <h2>Quick actions</h2>
+          <button type="button" class="primary" id="runOnce">Rotate now — new Render site + Redis</button>
+        </div>
+
+        <div class="card">
+          <h2>Auto rotation</h2>
+          <div class="row2">
+            <div>
+              <label for="createEvery">Create every</label>
+              <select id="createEvery"></select>
+            </div>
+            <div>
+              <label for="deleteAfter">Delete after</label>
+              <select id="deleteAfter"></select>
+            </div>
+          </div>
+          <label for="enabled" style="margin-top:0.85rem">Scheduler</label>
+          <select id="enabled">
+            <option value="false">Off</option>
+            <option value="true">On</option>
+          </select>
+          <button type="button" class="primary" id="saveSchedule" style="margin-top:0.75rem">Save schedule on controller</button>
+        </div>
+
+        <div class="card">
+          <h2>Controller access</h2>
+          <div id="authOk" class="auth-ok" hidden><span class="dot"></span> Token saved in this browser</div>
+          <label for="pat">ADMIN_TOKEN</label>
+          <input id="pat" type="password" autocomplete="off" placeholder="same as Render env ADMIN_TOKEN" />
+          <button type="button" class="ghost" id="savePat">Save token</button>
+          <details>
+            <summary>Override controller URL / build (optional)</summary>
+            <label for="automationRepo">Controller URL</label>
+            <input id="automationRepo" placeholder="https://redirect-controller.onrender.com" />
+            <label for="ghRepo">Source repo (Render)</label>
+            <input id="ghRepo" />
+            <label for="branch">Branch</label>
+            <input id="branch" />
+            <label for="build">Build command</label>
+            <input id="build" />
+            <label for="publish">Publish path</label>
+            <input id="publish" />
+            <button type="button" class="ghost" id="saveOverrides">Save overrides in this browser</button>
+          </details>
+        </div>
+      </div>
+
+      <div class="col-right">
+        <div class="card">
+          <div class="history-head">
+            <h2>Site history</h2>
+            <button type="button" class="ghost" id="refreshHistory">Refresh</button>
+          </div>
+          <div id="activeBanner" class="active-banner" hidden>
+            <strong>Current Redis URL:</strong>
+            <a id="activeUrl" href="#" target="_blank" rel="noopener"></a>
+          </div>
+          <div id="historyList">
+            <p class="muted">Loading…</p>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <div class="card">
-    <label>Branch</label>
-    <input id="branch" value="main" />
-    <label>Build command</label>
-    <input id="build" value="npm ci && npm run build" />
-    <label>Publish path</label>
-    <input id="publish" value="dist" />
-  </div>
-
-  <div class="card">
-    <h2 style="margin:0 0 .5rem;font-size:1rem">One-time rotate</h2>
-    <button type="button" id="runOnce">Create Render site + update all Redis</button>
-  </div>
-
-  <div class="card">
-    <h2 style="margin:0 0 .5rem;font-size:1rem">Auto schedule</h2>
-    <label>Create every (minutes)</label>
-    <select id="createEvery"></select>
-    <label>Delete Render sites after (minutes, not active)</label>
-    <select id="deleteAfter"></select>
-    <label>Auto enabled</label>
-    <select id="enabled"><option value="false">Off</option><option value="true">On</option></select>
-    <button type="button" id="saveSchedule">Save schedule (commits schedule.json)</button>
-    <p class="hint">Scheduler workflow runs every 5 minutes and creates when due.</p>
-  </div>
-
-  <p id="status"></p>
-  <div id="log"></div>
-
-  <script>
-    const mins = [10,15,20,25,30,35,40,45,50,55,60];
-    const createEvery = document.getElementById('createEvery');
-    const deleteAfter = document.getElementById('deleteAfter');
-    mins.forEach(m => {
-      createEvery.append(new Option(m + ' min', String(m)));
-      deleteAfter.append(new Option(m + ' min', String(m)));
-    });
-    deleteAfter.value = '15';
-
-    const automationRepoInput = document.getElementById('automationRepo');
-    const patInput = document.getElementById('pat');
-    if (localStorage.getItem('redirect_pat')) patInput.placeholder = '(saved)';
-    if (localStorage.getItem('automation_repo')) automationRepoInput.value = localStorage.getItem('automation_repo');
-
-    document.getElementById('savePat').onclick = () => {
-      localStorage.setItem('redirect_pat', patInput.value.trim());
-      localStorage.setItem('automation_repo', automationRepoInput.value.trim());
-      patInput.value = '';
-      patInput.placeholder = '(saved)';
-      setStatus('Token saved in this browser only.', 'ok');
-    };
-
-    function token() {
-      const t = patInput.value.trim() || localStorage.getItem('redirect_pat') || '';
-      if (!t) throw new Error('Add a GitHub PAT first.');
-      return t;
-    }
-
-    function setStatus(msg, cls) {
-      const el = document.getElementById('status');
-      el.textContent = msg;
-      el.className = cls || '';
-    }
-
-    async function dispatch(workflowFile, inputs) {
-      const repo = automationRepoInput.value.trim();
-      if (!repo.includes('/')) throw new Error('Set automation repo owner/name.');
-      const [owner, name] = repo.split('/');
-      const ref = 'main';
-      const res = await fetch(`https://api.github.com/repos/${owner}/${name}/actions/workflows/${workflowFile}/dispatches`, {
-        method: 'POST',
-        headers: {
-          Authorization: 'Bearer ' + token(),
-          Accept: 'application/vnd.github+json',
-          'X-GitHub-Api-Version': '2022-11-28',
-        },
-        body: JSON.stringify({ ref, inputs }),
-      });
-      if (!res.ok) throw new Error(await res.text());
-    }
-
-    document.getElementById('runOnce').onclick = async () => {
-      try {
-        setStatus('Starting workflow…', '');
-        await dispatch('redirect-rotate-once.yml', {
-          github_repo: document.getElementById('ghRepo').value.trim(),
-          branch: document.getElementById('branch').value.trim(),
-          build_command: document.getElementById('build').value.trim(),
-          publish_path: document.getElementById('publish').value.trim(),
-        });
-        setStatus('Workflow started. Check Actions tab.', 'ok');
-      } catch (e) {
-        setStatus(e.message, 'err');
-      }
-    };
-
-    document.getElementById('saveSchedule').onclick = async () => {
-      try {
-        setStatus('Saving schedule…', '');
-        await dispatch('redirect-save-schedule.yml', {
-          github_repo: document.getElementById('ghRepo').value.trim(),
-          branch: document.getElementById('branch').value.trim(),
-          build_command: document.getElementById('build').value.trim(),
-          publish_path: document.getElementById('publish').value.trim(),
-          create_interval_minutes: createEvery.value,
-          delete_lifetime_minutes: deleteAfter.value,
-          enabled: document.getElementById('enabled').value,
-        });
-        setStatus('Schedule saved. Enable auto + scheduler cron will rotate.', 'ok');
-      } catch (e) {
-        setStatus(e.message, 'err');
-      }
-    };
-  </script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

@@ -1,0 +1,33 @@
+# Optional Blueprint — or create the web service manually (see SETUP.md).
+services:
+  - type: web
+    name: redirect-controller
+    runtime: docker
+    dockerfilePath: automation/redirect-controller/Dockerfile
+    dockerContext: .
+    plan: starter
+    region: oregon
+    healthCheckPath: /health
+    disk:
+      name: redirect-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: REDIRECT_DATA_DIR
+        value: /data
+      - key: OCT_FRONT
+        value: /app
+      - key: TICK_INTERVAL_SECONDS
+        value: "300"
+      - key: RENDER_API_KEY
+        sync: false
+      - key: RENDER_OWNER_ID
+        sync: false
+      - key: SSH_PRIVATE_KEY
+        sync: false
+      - key: ADMIN_TOKEN
+        sync: false
+      - key: ROTATE_WEBHOOK_SECRET
+        sync: false
