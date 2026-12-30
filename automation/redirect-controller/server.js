@@ -1,5 +1,16 @@
 "use strict";
 
+process.on("uncaughtException", (err) => {
+  console.error("[FATAL]", err.stack || err.message || err);
+  process.exit(1);
+});
+process.on("unhandledRejection", (reason) => {
+  console.error("[FATAL] unhandledRejection", reason);
+  process.exit(1);
+});
+
+console.log("[boot] node", process.version, "cwd", process.cwd());
+
 const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
@@ -17,7 +28,12 @@ const TICK_MS = Math.max(60, Number(process.env.TICK_INTERVAL_SECONDS || 300)) *
 
 const SSH_DIR = path.join(DATA_DIR, ".ssh");
 
-fs.mkdirSync(DATA_DIR, { recursive: true });
+try {
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+} catch (err) {
+  console.warn("[boot] DATA_DIR mkdir:", err.message);
+}
+console.log("[boot] OCT_FRONT=", OCT_FRONT, "DATA_DIR=", DATA_DIR, "WEB exists=", fs.existsSync(WEB_DIR));
 
 function setupSshKey() {
   const raw = process.env.SSH_PRIVATE_KEY || "";

@@ -20,10 +20,11 @@ COPY automation/redirect-controller/package.json automation/redirect-controller/
 WORKDIR /app/automation/redirect-controller
 RUN npm ci --omit=dev --prefer-offline
 
-COPY automation/redirect-controller/server.js automation/redirect-controller/
-
-RUN mkdir -p /data
+COPY automation/redirect-controller/server.js automation/redirect-controller/server.js
+COPY automation/redirect-controller/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh && mkdir -p /data
 
 ENV NODE_ENV=production
 EXPOSE 10000
+ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
 CMD ["node", "server.js"]
