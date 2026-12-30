@@ -1,11 +1,11 @@
 {
-  "enabled": false,
+  "enabled": true,
   "github_repo": "airvivu/redirect-automation",
   "branch": "main",
   "build_command": "echo Static HTML \u2014 no build step",
   "publish_path": ".",
-  "create_interval_minutes": 10,
-  "delete_lifetime_minutes": 15,
-  "last_create_at": null,
-  "next_create_at": null
+  "create_interval_minutes": 15,
+  "delete_lifetime_minutes": 25,
+  "last_create_at": "2026-12-30T05:21:02+00:00",
+  "next_create_at": "2026-12-30T05:36:02+00:00"
 }
