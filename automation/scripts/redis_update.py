@@ -5,7 +5,23 @@ import json
 import subprocess
 from pathlib import Path
 
+import os
+
 from lib_paths import SERVERS_PATH
+
+
+def _ssh_base_cmd() -> list[str]:
+    cmd = [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "StrictHostKeyChecking=accept-new",
+    ]
+    key = (os.environ.get("REDIRECT_SSH_KEY") or "").strip()
+    if key:
+        cmd.extend(["-i", key])
+    return cmd
 
 
 def load_servers() -> list[dict]:
@@ -28,12 +44,7 @@ def set_redirect_url(url: str, server_names: list[str] | None = None) -> list[st
         name = s.get("name", host)
         # Escape single quotes in URL for remote shell
         safe = url.replace("'", "'\"'\"'")
-        cmd = [
-            "ssh",
-            "-o",
-            "BatchMode=yes",
-            "-o",
-            "StrictHostKeyChecking=accept-new",
+        cmd = _ssh_base_cmd() + [
             f"{user}@{host}",
             f"redis-cli SET {key} '{safe}'",
         ]
@@ -57,15 +68,7 @@ def reset_gclid_view_count(server_names: list[str]) -> list[str]:
         user = s.get("ssh_user", "root")
         lock_key = key.replace(":gclid_views", ":rotate_lock")
         remote = f"redis-cli SET {key} 0 && redis-cli DEL {lock_key}"
-        cmd = [
-            "ssh",
-            "-o",
-            "BatchMode=yes",
-            "-o",
-            "StrictHostKeyChecking=accept-new",
-            f"{user}@{host}",
-            remote,
-        ]
+        cmd = _ssh_base_cmd() + [f"{user}@{host}", remote]
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
         if proc.returncode != 0:
             raise RuntimeError(f"{name}: reset gclid_views failed: {proc.stderr or proc.stdout}")

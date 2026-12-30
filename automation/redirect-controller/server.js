@@ -15,8 +15,9 @@ const ADMIN_TOKEN = (process.env.ADMIN_TOKEN || "").trim();
 const WEBHOOK_SECRET = (process.env.ROTATE_WEBHOOK_SECRET || "").trim();
 const TICK_MS = Math.max(60, Number(process.env.TICK_INTERVAL_SECONDS || 300)) * 1000;
 
+const SSH_DIR = path.join(DATA_DIR, ".ssh");
+
 fs.mkdirSync(DATA_DIR, { recursive: true });
-fs.mkdirSync(path.join(process.env.HOME || "/root", ".ssh"), { recursive: true, mode: 0o700 });
 
 function setupSshKey() {
   const raw = process.env.SSH_PRIVATE_KEY || "";
@@ -24,10 +25,16 @@ function setupSshKey() {
     console.warn("[ssh] SSH_PRIVATE_KEY not set — Redis updates will fail.");
     return;
   }
-  const keyPath = path.join(process.env.HOME || "/root", ".ssh", "id_ed25519");
-  const body = raw.includes("BEGIN") ? raw : Buffer.from(raw, "base64").toString("utf8");
-  fs.writeFileSync(keyPath, body.endsWith("\n") ? body : body + "\n", { mode: 0o600 });
-  console.log("[ssh] Wrote private key for VPS Redis SSH.");
+  try {
+    fs.mkdirSync(SSH_DIR, { recursive: true, mode: 0o700 });
+    const keyPath = path.join(SSH_DIR, "id_ed25519");
+    const body = raw.includes("BEGIN") ? raw : Buffer.from(raw, "base64").toString("utf8");
+    fs.writeFileSync(keyPath, body.endsWith("\n") ? body : body + "\n", { mode: 0o600 });
+    process.env.REDIRECT_SSH_KEY = keyPath;
+    console.log("[ssh] Wrote private key to", keyPath);
+  } catch (err) {
+    console.error("[ssh] Could not write key (Redis SSH will fail):", err.message);
+  }
 }
 
 setupSshKey();
@@ -43,6 +50,7 @@ function pythonEnv() {
     ...process.env,
     OCT_FRONT,
     REDIRECT_DATA_DIR: DATA_DIR,
+    REDIRECT_SSH_KEY: process.env.REDIRECT_SSH_KEY || "",
     PYTHONUNBUFFERED: "1",
   };
 }
@@ -199,8 +207,8 @@ const app = express();
 app.disable("x-powered-by");
 app.use(express.json({ limit: "64kb" }));
 
-app.get("/health", (_req, res) => {
-  res.json({
+function healthPayload() {
+  return {
     ok: true,
     jobRunning,
     lastTickAt,
@@ -208,7 +216,15 @@ app.get("/health", (_req, res) => {
     lastRotateAt,
     lastRotateError,
     dataDir: DATA_DIR,
-  });
+  };
+}
+
+app.get("/health", (_req, res) => {
+  res.json(healthPayload());
+});
+
+app.get("/healthz", (_req, res) => {
+  res.json(healthPayload());
 });
 
 app.get("/api/status", requireAdmin, (_req, res) => {
