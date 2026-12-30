@@ -1,0 +1,17 @@
+.git
+.github
+**/.venv
+**/node_modules
+**/__pycache__
+**/.DS_Store
+automation/.env
+automation/control-server
+automation/netlify-ui
+automation/index.html
+automation/form-pop-latest.html
+automation/General-aud.mp4
+*.mp4
+*.mp3
+index.html
+*.webp
+*.svg

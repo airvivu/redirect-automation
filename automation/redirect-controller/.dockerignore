@@ -1,0 +1,26 @@
+# Used when Docker context is repo root (see root Dockerfile). Keeps uploads small.
+.git
+.github
+**/.venv
+**/node_modules
+**/__pycache__
+**/.DS_Store
+automation/.env
+automation/control-server
+automation/netlify-ui
+automation/index.html
+automation/form-pop-latest.html
+automation/General-aud.mp4
+*.mp4
+*.mp3
+*.webp
+*.svg
+/index.html
+/bx1.svg
+/banner.svg
+/cs.svg
+/dm.svg
+/web1.svg
+/win-bg.svg
+/white-new.webp
+/ocu-*.webp

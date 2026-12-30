@@ -351,10 +351,13 @@ app.post("/api/webhook/threshold", async (req, res) => {
 
 app.use(express.static(WEB_DIR));
 
-app.listen(PORT, () => {
-  console.log(`[redirect-controller] listening on :${PORT} data=${DATA_DIR}`);
-  setInterval(() => {
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`[redirect-controller] listening on 0.0.0.0:${PORT} data=${DATA_DIR}`);
+  // First tick after deploy — avoid competing with health checks during startup.
+  setTimeout(() => {
+    setInterval(() => {
+      schedulerTick().catch((e) => console.error("[tick]", e));
+    }, TICK_MS);
     schedulerTick().catch((e) => console.error("[tick]", e));
-  }, TICK_MS);
-  setTimeout(() => schedulerTick().catch(() => {}), 15_000);
+  }, 45_000);
 });

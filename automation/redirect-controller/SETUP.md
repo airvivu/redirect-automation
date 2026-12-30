@@ -28,8 +28,10 @@ You can **disable or ignore** `.github/workflows/redirect-*.yml` after the contr
 | **Branch** | `main` |
 | **Root directory** | *(leave empty — repo root)* |
 | **Runtime** | **Docker** |
-| **Dockerfile path** | `automation/redirect-controller/Dockerfile` |
+| **Root directory** | *(empty — do not set `automation/redirect-controller`)* |
+| **Dockerfile path** | `Dockerfile.redirect-controller` or `automation/redirect-controller/Dockerfile` |
 | **Docker build context** | `.` (repository root) |
+| **Health Check Grace Period** | **300** seconds (Settings → Health) — first boot can be slow |
 
 4. **Instance type**: at least **Starter** (rotates can run 5–15 minutes; free tier may sleep).
 
