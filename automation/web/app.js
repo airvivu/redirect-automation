@@ -15,8 +15,13 @@
 
   function controllerUrl() {
     const o = overrides();
-    const base = (o.controllerUrl || CFG.controllerUrl || "").trim().replace(/\/$/, "");
-    if (!base) throw new Error("Set controllerUrl in config.js (your Render service URL).");
+    let base = (o.controllerUrl || CFG.controllerUrl || "").trim().replace(/\/$/, "");
+    if (!base && window.location.protocol.startsWith("http")) {
+      base = window.location.origin;
+    }
+    if (!base) {
+      throw new Error("Set Controller URL (or open this page from your Render service).");
+    }
     return base;
   }
 
@@ -125,16 +130,26 @@
   }
 
   async function apiFetch(path, opts = {}) {
-    const url = controllerUrl() + path;
-    const res = await fetch(url, {
-      ...opts,
-      headers: {
-        Authorization: "Bearer " + adminToken(),
-        Accept: "application/json",
-        ...(opts.body ? { "Content-Type": "application/json" } : {}),
-        ...(opts.headers || {}),
-      },
-    });
+    const base = controllerUrl();
+    const url = base + path;
+    let res;
+    try {
+      res = await fetch(url, {
+        ...opts,
+        headers: {
+          Authorization: "Bearer " + adminToken(),
+          Accept: "application/json",
+          ...(opts.body ? { "Content-Type": "application/json" } : {}),
+          ...(opts.headers || {}),
+        },
+      });
+    } catch (err) {
+      const hint =
+        base !== window.location.origin
+          ? ` Controller URL is ${base} but you are on ${window.location.origin} — fix the URL field or clear saved overrides.`
+          : " Check the service is up and ADMIN_TOKEN matches Render.";
+      throw new Error((err.message || "Failed to fetch") + hint);
+    }
     const text = await res.text();
     let data = null;
     try {

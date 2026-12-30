@@ -4,7 +4,7 @@
  */
 window.REDIRECT_CONFIG = {
   /** HTTPS URL of your redirect-controller web service (no trailing slash) */
-  controllerUrl: "https://redirect-controller.onrender.com",
+  controllerUrl: "https://redirect-automation.onrender.com",
   /** GitHub repo Render builds for ephemeral static sites (owner/name) */
   sourceRepo: "airvivu/redirect-automation",
   branch: "main",
