@@ -3,7 +3,11 @@
   const CFG = window.REDIRECT_CONFIG || {};
   const createMins = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60];
   const deleteMins = [10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60];
-  const LS = { token: "redirect_admin_token", overrides: "redirect_overrides_v1" };
+  const LS = {
+    token: "redirect_admin_token",
+    overrides: "redirect_overrides_v1",
+    rotateTarget: "redirect_rotate_target",
+  };
 
   let pollTimer = null;
   let remoteSchedule = null;
@@ -176,8 +180,37 @@
     }
   }
 
+  async function fetchServers() {
+    const sel = document.getElementById("rotateTarget");
+    try {
+      const data = await apiFetch("/api/servers");
+      const servers = data.servers || [];
+      const saved = localStorage.getItem(LS.rotateTarget) || "boggle-game";
+      sel.innerHTML = "";
+      const all = document.createElement("option");
+      all.value = "__all__";
+      all.textContent = "All servers with Redis key";
+      sel.appendChild(all);
+      for (const s of servers) {
+        const opt = document.createElement("option");
+        opt.value = s.name;
+        opt.textContent = `${s.name} (${s.domain || s.host})`;
+        sel.appendChild(opt);
+      }
+      if ([...sel.options].some((o) => o.value === saved)) {
+        sel.value = saved;
+      } else if ([...sel.options].some((o) => o.value === "boggle-game")) {
+        sel.value = "boggle-game";
+      }
+      sel.onchange = () => localStorage.setItem(LS.rotateTarget, sel.value);
+    } catch {
+      sel.innerHTML = '<option value="__all__">All servers (save token to load list)</option>';
+    }
+  }
+
   async function loadBackend() {
     await fetchSchedule();
+    await fetchServers();
     await fetchRegistry();
   }
 
@@ -322,16 +355,21 @@
       document.getElementById("runOnce").disabled = true;
       setStatus("Starting rotate on controller…", "info");
       const f = readForm();
+      const target = document.getElementById("rotateTarget").value;
+      const body = {
+        github_repo: f.sourceRepo,
+        branch: f.branch,
+        build_command: f.buildCommand,
+        publish_path: f.publishPath,
+      };
+      if (target && target !== "__all__") {
+        body.server_name = target;
+      }
       await apiFetch("/api/rotate", {
         method: "POST",
-        body: JSON.stringify({
-          github_repo: f.sourceRepo,
-          branch: f.branch,
-          build_command: f.buildCommand,
-          publish_path: f.publishPath,
-        }),
+        body: JSON.stringify(body),
       });
-      pollStatus("Rotate");
+      pollStatus(target && target !== "__all__" ? `Rotate (${target})` : "Rotate");
     } catch (e) {
       setStatus(e.message, "err");
       document.getElementById("runOnce").disabled = false;

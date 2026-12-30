@@ -282,6 +282,24 @@ app.get("/api/registry", requireAdmin, (_req, res) => {
   }
 });
 
+app.get("/api/servers", requireAdmin, (_req, res) => {
+  const configPath = path.join(OCT_FRONT, "automation/config/servers.json");
+  try {
+    const data = JSON.parse(fs.readFileSync(configPath, "utf8"));
+    const servers = (data.servers || [])
+      .filter((s) => s.redis_key)
+      .map((s) => ({
+        name: s.name,
+        domain: s.domain || "",
+        host: s.host,
+        redis_key: s.redis_key,
+      }));
+    res.json({ servers });
+  } catch (e) {
+    res.status(500).json({ error: e.message || "servers.json missing" });
+  }
+});
+
 app.post("/api/schedule", requireAdmin, (req, res) => {
   try {
     assertJobFree();

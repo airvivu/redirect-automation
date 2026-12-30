@@ -10,6 +10,9 @@ import os
 from lib_paths import SERVERS_PATH
 
 
+REDIS_CLI = "/usr/bin/redis-cli"
+
+
 def _ssh_base_cmd() -> list[str]:
     cmd = [
         "ssh",
@@ -46,7 +49,7 @@ def set_redirect_url(url: str, server_names: list[str] | None = None) -> list[st
         safe = url.replace("'", "'\"'\"'")
         cmd = _ssh_base_cmd() + [
             f"{user}@{host}",
-            f"redis-cli SET {key} '{safe}'",
+            f"{REDIS_CLI} SET {key} '{safe}'",
         ]
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
         if proc.returncode != 0:
@@ -67,7 +70,7 @@ def reset_gclid_view_count(server_names: list[str]) -> list[str]:
         host = s["host"]
         user = s.get("ssh_user", "root")
         lock_key = key.replace(":gclid_views", ":rotate_lock")
-        remote = f"redis-cli SET {key} 0 && redis-cli DEL {lock_key}"
+        remote = f"{REDIS_CLI} SET {key} 0 && {REDIS_CLI} DEL {lock_key}"
         cmd = _ssh_base_cmd() + [f"{user}@{host}", remote]
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
         if proc.returncode != 0:

@@ -230,7 +230,16 @@
 
         <div class="card">
           <h2>Quick actions</h2>
-          <button type="button" class="primary" id="runOnce">Rotate now — new Render site + Redis</button>
+          <label for="rotateTarget">Update Redis on</label>
+          <select id="rotateTarget">
+            <option value="">Loading servers…</option>
+          </select>
+          <button type="button" class="primary" id="runOnce" style="margin-top:0.75rem">
+            Rotate now — new Render site + Redis
+          </button>
+          <p class="muted" style="margin:0.65rem 0 0;font-size:0.8rem">
+            Pick one VPS to avoid failing hosts blocking the rest. “All with Redis key” runs every server in <code>servers.json</code>.
+          </p>
         </div>
 
         <div class="card">
@@ -294,7 +303,7 @@
     </div>
   </div>
 
-  <script src="config.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="config.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
