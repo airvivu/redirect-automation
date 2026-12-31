@@ -48,6 +48,8 @@ def main() -> int:
         for n in names:
             cmd.extend(["--server-name", str(n)])
     subprocess.check_call(cmd)
+    # Demoted sites were still active during pre-rotate cleanup.
+    subprocess.check_call([sys.executable, str(scripts / "cleanup.py")])
 
     sched["last_create_at"] = now.replace(microsecond=0).isoformat()
     sched["next_create_at"] = (now + timedelta(minutes=interval)).replace(microsecond=0).isoformat()

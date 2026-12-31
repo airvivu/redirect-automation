@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from lib_paths import REGISTRY_PATH, SCHEDULE_PATH
-from registry import load, save, sites_to_delete
+from registry import backfill_inactive_at, load, save, sites_to_delete
 from render_api import delete_service
 
 
@@ -22,6 +22,9 @@ def main() -> int:
     sched = json.loads(SCHEDULE_PATH.read_text())
     lifetime = args.lifetime_minutes or int(sched.get("delete_lifetime_minutes") or 10)
 
+    data = load()
+    if backfill_inactive_at(data):
+        save(data)
     doomed = sites_to_delete(lifetime)
     if not doomed:
         print("No expired sites to delete.")

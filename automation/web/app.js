@@ -259,10 +259,44 @@
     }
   }
 
+  function inactiveBaseIso(site, sitesChrono, activeId) {
+    if (site.service_id === activeId) return null;
+    if (site.inactive_at) return site.inactive_at;
+    const idx = sitesChrono.findIndex((s) => s.service_id === site.service_id);
+    if (idx >= 0 && idx + 1 < sitesChrono.length) {
+      return sitesChrono[idx + 1].created_at;
+    }
+    return site.created_at;
+  }
+
+  function scheduledDeleteAt(site, sitesChrono, activeId, lifetimeMin) {
+    if (!lifetimeMin || site.service_id === activeId) return null;
+    const baseIso = inactiveBaseIso(site, sitesChrono, activeId);
+    if (!baseIso) return null;
+    const baseMs = new Date(baseIso).getTime();
+    if (Number.isNaN(baseMs)) return null;
+    return new Date(baseMs + lifetimeMin * 60 * 1000);
+  }
+
+  function formatDeleteLabel(at, nowMs) {
+    if (!at) return "";
+    if (at.getTime() <= nowMs) {
+      return "Eligible for auto-delete (next controller tick)";
+    }
+    return `Auto-delete ~ ${formatTime(at.toISOString())}`;
+  }
+
   function renderHistory(reg) {
     const list = document.getElementById("historyList");
-    const sites = [...(reg.sites || [])].reverse();
+    const sitesChrono = [...(reg.sites || [])];
+    const sites = [...sitesChrono].reverse();
     const activeId = reg.active_service_id;
+    const lifetimeMin =
+      Number(reg.delete_lifetime_minutes) ||
+      Number(remoteSchedule?.delete_lifetime_minutes) ||
+      Number(deleteAfter.value) ||
+      10;
+    const nowMs = Date.now();
     if (!sites.length) {
       list.innerHTML = `<p class="muted">No sites yet. Run a one-time rotate.</p>`;
       return;
@@ -270,13 +304,18 @@
     list.innerHTML = sites
       .map((s) => {
         const isActive = s.service_id === activeId;
+        const deleteAt = scheduledDeleteAt(s, sitesChrono, activeId, lifetimeMin);
+        const deleteLine = isActive
+          ? `<span class="hist-delete muted">Removed ${lifetimeMin} min after replaced</span>`
+          : `<span class="hist-delete">${escapeHtml(formatDeleteLabel(deleteAt, nowMs))}</span>`;
         return `<article class="hist-item ${isActive ? "active" : ""}">
           <div class="hist-top">
             <span class="hist-name">${escapeHtml(s.name || "site")}</span>
             ${isActive ? '<span class="badge">Live in Redis</span>' : ""}
           </div>
           <a class="hist-url" href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${escapeHtml(s.url)}</a>
-          <div class="hist-meta">${escapeHtml(formatTime(s.created_at))} · <code>${escapeHtml(s.service_id)}</code></div>
+          <div class="hist-meta">Created ${escapeHtml(formatTime(s.created_at))} · <code>${escapeHtml(s.service_id)}</code></div>
+          <div class="hist-meta">${deleteLine}</div>
           <button type="button" class="btn-sm danger" data-delete="${escapeHtml(s.service_id)}" ${isActive ? 'title="Deletes Render site; pick another active URL if this was live"' : ""}>
             Delete on Render
           </button>

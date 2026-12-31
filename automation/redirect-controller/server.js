@@ -170,6 +170,7 @@ async function doRotate(extraArgs = []) {
   lastRotateError = null;
   try {
     await runPython("rotate.py", extraArgs);
+    await runPython("cleanup.py");
     lastRotateAt = new Date().toISOString();
     return { ok: true };
   } catch (e) {
@@ -277,9 +278,13 @@ app.get("/api/schedule", requireAdmin, (_req, res) => {
 
 app.get("/api/registry", requireAdmin, (_req, res) => {
   try {
-    res.json(JSON.parse(fs.readFileSync(registryPath(), "utf8")));
+    const reg = JSON.parse(fs.readFileSync(registryPath(), "utf8"));
+    const sched = loadSchedule() || {};
+    const lifetimeMin = Math.max(10, Number(sched.delete_lifetime_minutes || 10));
+    reg.delete_lifetime_minutes = lifetimeMin;
+    res.json(reg);
   } catch {
-    res.json({ active_url: null, active_service_id: null, sites: [] });
+    res.json({ active_url: null, active_service_id: null, sites: [], delete_lifetime_minutes: 10 });
   }
 });
 

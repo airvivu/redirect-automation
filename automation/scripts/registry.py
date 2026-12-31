@@ -23,7 +23,12 @@ def save(data: dict[str, Any]) -> None:
 
 def add_site(service_id: str, name: str, url: str) -> dict[str, Any]:
     data = load()
-    entry = {"service_id": service_id, "name": name, "url": url, "created_at": _now()}
+    prev_active = data.get("active_service_id")
+    now = _now()
+    for site in data.get("sites", []):
+        if prev_active and site.get("service_id") == prev_active:
+            site["inactive_at"] = now
+    entry = {"service_id": service_id, "name": name, "url": url, "created_at": now}
     data["sites"].append(entry)
     data["active_url"] = url
     data["active_service_id"] = service_id
@@ -31,19 +36,45 @@ def add_site(service_id: str, name: str, url: str) -> dict[str, Any]:
     return data
 
 
+def _parse_utc(iso: str) -> datetime:
+    dt = datetime.fromisoformat(iso.replace("Z", "+00:00"))
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt
+
+
+def backfill_inactive_at(data: dict[str, Any]) -> bool:
+    """Set inactive_at from the next site's created_at for legacy registry rows."""
+    changed = False
+    sites = data.get("sites", [])
+    active_id = data.get("active_service_id")
+    for i, site in enumerate(sites):
+        if site.get("inactive_at"):
+            continue
+        if site.get("service_id") == active_id:
+            continue
+        if i + 1 < len(sites):
+            nxt = sites[i + 1].get("created_at")
+            if nxt:
+                site["inactive_at"] = nxt
+                changed = True
+    return changed
+
+
 def sites_to_delete(delete_lifetime_minutes: int) -> list[dict]:
+    """Inactive sites past delete_lifetime since inactive_at (fallback: created_at)."""
     data = load()
     active_id = data.get("active_service_id")
-    cutoff = datetime.now(timezone.utc).timestamp() - delete_lifetime_minutes * 60
+    now_ts = datetime.now(timezone.utc).timestamp()
+    lifetime_s = delete_lifetime_minutes * 60
     doomed: list[dict] = []
-    kept: list[dict] = []
     for site in data.get("sites", []):
-        created = datetime.fromisoformat(site["created_at"].replace("Z", "+00:00"))
         if site["service_id"] == active_id:
-            kept.append(site)
             continue
-        if created.timestamp() <= cutoff:
+        base_iso = site.get("inactive_at") or site.get("created_at")
+        if not base_iso:
+            continue
+        base_ts = _parse_utc(base_iso).timestamp()
+        if now_ts >= base_ts + lifetime_s:
             doomed.append(site)
-        else:
-            kept.append(site)
     return doomed
