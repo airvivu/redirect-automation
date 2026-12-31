@@ -170,10 +170,13 @@
       remoteSchedule = await apiFetch("/api/schedule");
       applyToForm();
       if (remoteSchedule.enabled) {
+        const target = remoteSchedule.server_name
+          ? `Redis → ${remoteSchedule.server_name}`
+          : "Redis → all servers";
         const next = remoteSchedule.next_create_at
           ? `Next auto rotate ~ ${formatTime(remoteSchedule.next_create_at)}`
           : "Auto ON — ticks every 5 min on controller";
-        setLive("idle", "Auto scheduler ON", next);
+        setLive("idle", "Auto scheduler ON", `${next} · ${target}`);
       }
     } catch {
       remoteSchedule = null;
@@ -185,7 +188,10 @@
     try {
       const data = await apiFetch("/api/servers");
       const servers = data.servers || [];
-      const saved = localStorage.getItem(LS.rotateTarget) || "boggle-game";
+      const saved =
+        remoteSchedule?.server_name ||
+        localStorage.getItem(LS.rotateTarget) ||
+        "boggle-game";
       sel.innerHTML = "";
       const all = document.createElement("option");
       all.value = "__all__";
@@ -212,6 +218,19 @@
     await fetchSchedule();
     await fetchServers();
     await fetchRegistry();
+    await fetchControllerStatus();
+  }
+
+  async function fetchControllerStatus() {
+    try {
+      const st = await apiFetch("/api/status");
+      if (st.lastTickError && remoteSchedule?.enabled) {
+        const short = String(st.lastTickError).split("\n")[0].slice(0, 140);
+        setLive("err", "Auto scheduler error (last tick)", short);
+      }
+    } catch {
+      /* ignore */
+    }
   }
 
   async function fetchRegistry() {
@@ -383,17 +402,24 @@
       setStatus(on ? "Saving + first rotate…" : "Saving schedule…", "info");
       if (on) setLive("running", "Auto starting", "Cleanup → rotate → Redis");
       const f = readForm();
+      const target = document.getElementById("rotateTarget").value;
+      const payload = {
+        enabled: on,
+        github_repo: f.sourceRepo,
+        branch: f.branch,
+        build_command: f.buildCommand,
+        publish_path: f.publishPath,
+        create_interval_minutes: Number(createEvery.value),
+        delete_lifetime_minutes: Number(deleteAfter.value),
+      };
+      if (target && target !== "__all__") {
+        payload.server_name = target;
+      } else {
+        payload.server_name = null;
+      }
       await apiFetch("/api/schedule", {
         method: "POST",
-        body: JSON.stringify({
-          enabled: on,
-          github_repo: f.sourceRepo,
-          branch: f.branch,
-          build_command: f.buildCommand,
-          publish_path: f.publishPath,
-          create_interval_minutes: Number(createEvery.value),
-          delete_lifetime_minutes: Number(deleteAfter.value),
-        }),
+        body: JSON.stringify(payload),
       });
       pollStatus(on ? "Auto schedule" : "Save schedule");
     } catch (e) {

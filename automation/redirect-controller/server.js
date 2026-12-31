@@ -198,6 +198,7 @@ async function saveScheduleBody(body, runBootstrap) {
     if (merged.github_repo) {
       args.push("--repo", merged.github_repo, "--branch", merged.branch, "--build-command", merged.build_command, "--publish-path", merged.publish_path);
     }
+    appendScheduleServerArgs(args, merged);
     await doRotate(args);
     await runPython("finish_schedule_after_rotate.py");
   }
@@ -323,8 +324,21 @@ app.put("/api/schedule", requireAdmin, (req, res) => {
   }
 });
 
+function appendScheduleServerArgs(args, sched) {
+  const sn = sched?.server_name;
+  if (sn && sn !== "__all__") {
+    const names = Array.isArray(sn) ? sn : [sn];
+    for (const n of names) {
+      if (n) args.push("--server-name", String(n));
+    }
+  }
+  return args;
+}
+
 function saveScheduleBodySync(body) {
   const current = loadSchedule() || {};
+  let serverName = body.server_name ?? current.server_name ?? null;
+  if (serverName === "__all__" || serverName === "") serverName = null;
   const merged = {
     enabled: !!body.enabled,
     github_repo: String(body.github_repo ?? current.github_repo ?? "").trim(),
@@ -341,6 +355,7 @@ function saveScheduleBodySync(body) {
       10,
       Number(body.delete_lifetime_minutes ?? current.delete_lifetime_minutes ?? 10)
     ),
+    server_name: serverName,
     last_create_at: current.last_create_at ?? null,
     next_create_at: current.next_create_at ?? null,
   };

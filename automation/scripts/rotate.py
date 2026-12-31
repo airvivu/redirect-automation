@@ -75,6 +75,10 @@ def main() -> int:
     wait_for_live_url(url)
 
     targets = args.server_names
+    if not targets:
+        sn = sched.get("server_name")
+        if sn and sn != "__all__":
+            targets = sn if isinstance(sn, list) else [str(sn)]
     label = ", ".join(targets) if targets else "all servers"
     print(f"Updating Redis on {label}…")
     for line in set_redirect_url(url, server_names=targets):

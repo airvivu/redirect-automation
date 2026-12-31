@@ -41,7 +41,13 @@ def main() -> int:
         return 0
 
     print("Schedule due — running rotate.py")
-    subprocess.check_call([sys.executable, str(scripts / "rotate.py")])
+    cmd = [sys.executable, str(scripts / "rotate.py")]
+    sn = sched.get("server_name")
+    if sn and sn != "__all__":
+        names = sn if isinstance(sn, list) else [sn]
+        for n in names:
+            cmd.extend(["--server-name", str(n)])
+    subprocess.check_call(cmd)
 
     sched["last_create_at"] = now.replace(microsecond=0).isoformat()
     sched["next_create_at"] = (now + timedelta(minutes=interval)).replace(microsecond=0).isoformat()
