@@ -41,9 +41,11 @@ def set_redirect_url(url: str, server_names: list[str] | None = None) -> list[st
         if not servers:
             raise RuntimeError(f"No servers matched: {server_names}")
     for s in servers:
+        key = s.get("redis_key")
+        if not key:
+            continue
         host = s["host"]
         user = s.get("ssh_user", "root")
-        key = s["redis_key"]
         name = s.get("name", host)
         # Escape single quotes in URL for remote shell
         safe = url.replace("'", "'\"'\"'")

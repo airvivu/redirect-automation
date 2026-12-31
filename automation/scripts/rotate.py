@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from lib_paths import SCHEDULE_PATH
-from redis_update import reset_gclid_view_count, set_redirect_url
+from redis_update import load_servers, reset_gclid_view_count, set_redirect_url
 from registry import add_site
 from render_api import (
     create_static_site,
@@ -74,17 +74,19 @@ def main() -> int:
     print("Waiting for URL to respond (may take several minutes)…")
     wait_for_live_url(url)
 
-    targets = args.server_names
-    if not targets:
-        sn = sched.get("server_name")
-        if sn and sn != "__all__":
-            targets = sn if isinstance(sn, list) else [str(sn)]
-    label = ", ".join(targets) if targets else "all servers"
+    # Redis targets come only from --server-name (manual API / scheduler). No schedule.json fallback.
+    targets = args.server_names if args.server_names else None
+    label = ", ".join(targets) if targets else "all servers with redis_key"
     print(f"Updating Redis on {label}…")
     for line in set_redirect_url(url, server_names=targets):
         print(line)
-    if targets:
-        for line in reset_gclid_view_count(targets):
+    reset_names = targets
+    if not reset_names:
+        reset_names = [
+            s["name"] for s in load_servers() if s.get("redis_key") and s.get("name")
+        ]
+    if reset_names:
+        for line in reset_gclid_view_count(reset_names):
             print(line)
 
     add_site(sid, name, url)

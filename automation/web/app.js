@@ -183,15 +183,21 @@
     }
   }
 
+  function resolveRotateTargetSelectValue() {
+    const fromLs = localStorage.getItem(LS.rotateTarget);
+    if (fromLs) return fromLs;
+    const sn = remoteSchedule?.server_name;
+    if (sn == null || sn === "" || sn === "__all__") return "__all__";
+    return sn;
+  }
+
   async function fetchServers() {
     const sel = document.getElementById("rotateTarget");
+    const previous = sel.value || localStorage.getItem(LS.rotateTarget);
     try {
       const data = await apiFetch("/api/servers");
       const servers = data.servers || [];
-      const saved =
-        remoteSchedule?.server_name ||
-        localStorage.getItem(LS.rotateTarget) ||
-        "boggle-game";
+      const saved = resolveRotateTargetSelectValue();
       sel.innerHTML = "";
       const all = document.createElement("option");
       all.value = "__all__";
@@ -205,9 +211,12 @@
       }
       if ([...sel.options].some((o) => o.value === saved)) {
         sel.value = saved;
-      } else if ([...sel.options].some((o) => o.value === "boggle-game")) {
-        sel.value = "boggle-game";
+      } else if (previous && [...sel.options].some((o) => o.value === previous)) {
+        sel.value = previous;
+      } else if ([...sel.options].some((o) => o.value === "__all__")) {
+        sel.value = "__all__";
       }
+      localStorage.setItem(LS.rotateTarget, sel.value);
       sel.onchange = () => localStorage.setItem(LS.rotateTarget, sel.value);
     } catch {
       sel.innerHTML = '<option value="__all__">All servers (save token to load list)</option>';
@@ -414,11 +423,13 @@
       setStatus("Starting rotate on controller…", "info");
       const f = readForm();
       const target = document.getElementById("rotateTarget").value;
+      localStorage.setItem(LS.rotateTarget, target);
       const body = {
         github_repo: f.sourceRepo,
         branch: f.branch,
         build_command: f.buildCommand,
         publish_path: f.publishPath,
+        all_servers: target === "__all__",
       };
       if (target && target !== "__all__") {
         body.server_name = target;
@@ -451,11 +462,8 @@
         create_interval_minutes: Number(createEvery.value),
         delete_lifetime_minutes: Number(deleteAfter.value),
       };
-      if (target && target !== "__all__") {
-        payload.server_name = target;
-      } else {
-        payload.server_name = null;
-      }
+      localStorage.setItem(LS.rotateTarget, target);
+      payload.server_name = target === "__all__" ? null : target;
       await apiFetch("/api/schedule", {
         method: "POST",
         body: JSON.stringify(payload),

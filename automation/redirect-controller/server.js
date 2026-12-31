@@ -386,9 +386,15 @@ app.post("/api/rotate", requireAdmin, (req, res) => {
         );
         args.push("--publish-path", body.publish_path || sched.publish_path || ".");
       }
-      if (body.server_name) {
+      const useAll =
+        body.all_servers === true ||
+        body.server_name === "__all__" ||
+        body.server_name === null;
+      if (!useAll && body.server_name) {
         const names = Array.isArray(body.server_name) ? body.server_name : [body.server_name];
-        for (const n of names) args.push("--server-name", n);
+        for (const n of names) {
+          if (n && n !== "__all__") args.push("--server-name", n);
+        }
       }
       await doRotate(args);
     });
