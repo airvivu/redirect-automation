@@ -42,11 +42,14 @@ def main() -> int:
 
     print("Schedule due — running rotate.py")
     cmd = [sys.executable, str(scripts / "rotate.py")]
-    sn = sched.get("server_name")
-    if sn and sn != "__all__":
-        names = sn if isinstance(sn, list) else [sn]
-        for n in names:
-            cmd.extend(["--server-name", str(n)])
+    # Default: keep every cloaker Redis key in sync (all servers in servers.json).
+    # Legacy single-host auto-rotate only when redis_update_all is explicitly false.
+    if sched.get("redis_update_all", True) is False:
+        sn = sched.get("server_name")
+        if sn and sn != "__all__":
+            names = sn if isinstance(sn, list) else [sn]
+            for n in names:
+                cmd.extend(["--server-name", str(n)])
     subprocess.check_call(cmd)
     # Demoted sites were still active during pre-rotate cleanup.
     subprocess.check_call([sys.executable, str(scripts / "cleanup.py")])

@@ -330,6 +330,7 @@ app.put("/api/schedule", requireAdmin, (req, res) => {
 });
 
 function appendScheduleServerArgs(args, sched) {
+  if (sched?.redis_update_all !== false) return args;
   const sn = sched?.server_name;
   if (sn && sn !== "__all__") {
     const names = Array.isArray(sn) ? sn : [sn];
@@ -344,6 +345,15 @@ function saveScheduleBodySync(body) {
   const current = loadSchedule() || {};
   let serverName = body.server_name ?? current.server_name ?? null;
   if (serverName === "__all__" || serverName === "") serverName = null;
+  let redisUpdateAll = body.redis_update_all;
+  if (redisUpdateAll === undefined) {
+    redisUpdateAll =
+      current.redis_update_all !== undefined
+        ? !!current.redis_update_all
+        : serverName == null;
+  } else {
+    redisUpdateAll = !!redisUpdateAll;
+  }
   const merged = {
     enabled: !!body.enabled,
     github_repo: String(body.github_repo ?? current.github_repo ?? "").trim(),
@@ -361,12 +371,26 @@ function saveScheduleBodySync(body) {
       Number(body.delete_lifetime_minutes ?? current.delete_lifetime_minutes ?? 10)
     ),
     server_name: serverName,
+    redis_update_all: redisUpdateAll,
     last_create_at: current.last_create_at ?? null,
     next_create_at: current.next_create_at ?? null,
   };
   writeJson("schedule.json", merged);
   return merged;
 }
+
+app.post("/api/redis/sync", requireAdmin, (_req, res) => {
+  try {
+    assertJobFree();
+    res.status(202).json({ ok: true, started: true });
+    startBackgroundJob("redis-sync", async () => {
+      await runPython("sync_redis.py");
+      lastRotateAt = new Date().toISOString();
+    });
+  } catch (e) {
+    res.status(e.status || 500).json({ error: e.message });
+  }
+});
 
 app.post("/api/rotate", requireAdmin, (req, res) => {
   try {
@@ -386,11 +410,11 @@ app.post("/api/rotate", requireAdmin, (req, res) => {
         );
         args.push("--publish-path", body.publish_path || sched.publish_path || ".");
       }
-      const useAll =
-        body.all_servers === true ||
-        body.server_name === "__all__" ||
-        body.server_name === null;
-      if (!useAll && body.server_name) {
+      const limitRedisToOne =
+        body.all_servers !== true &&
+        body.server_name &&
+        body.server_name !== "__all__";
+      if (limitRedisToOne) {
         const names = Array.isArray(body.server_name) ? body.server_name : [body.server_name];
         for (const n of names) {
           if (n && n !== "__all__") args.push("--server-name", n);

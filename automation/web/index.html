@@ -239,6 +239,9 @@
           <button type="button" class="primary" id="runOnce" style="margin-top:0.75rem">
             Rotate now — new Render site + Redis
           </button>
+          <button type="button" class="ghost" id="syncRedis" style="margin-top:0.5rem">
+            Sync live URL to all Redis (no new Render site)
+          </button>
           <p class="muted" style="margin:0.65rem 0 0;font-size:0.8rem">
             Pick one VPS to avoid failing hosts blocking the rest. “All with Redis key” runs every server in <code>servers.json</code>.
           </p>
@@ -306,6 +309,6 @@
   </div>
 
   <script src="config.js?v=3"></script>
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

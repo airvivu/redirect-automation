@@ -170,9 +170,12 @@
       remoteSchedule = await apiFetch("/api/schedule");
       applyToForm();
       if (remoteSchedule.enabled) {
-        const target = remoteSchedule.server_name
-          ? `Redis → ${remoteSchedule.server_name}`
-          : "Redis → all servers";
+        const target =
+          remoteSchedule.redis_update_all !== false && !remoteSchedule.server_name
+            ? "Redis → all servers"
+            : remoteSchedule.redis_update_all === false && remoteSchedule.server_name
+              ? `Redis → ${remoteSchedule.server_name} only`
+              : "Redis → all servers";
         const next = remoteSchedule.next_create_at
           ? `Next auto rotate ~ ${formatTime(remoteSchedule.next_create_at)}`
           : "Auto ON — ticks every 5 min on controller";
@@ -417,6 +420,21 @@
 
   document.getElementById("refreshHistory").onclick = () => loadBackend();
 
+  document.getElementById("syncRedis").onclick = async () => {
+    try {
+      document.getElementById("syncRedis").disabled = true;
+      setStatus("Syncing registry live URL to all VPS Redis keys…", "info");
+      setLive("running", "Redis sync", "Using active URL from site history…");
+      await apiFetch("/api/redis/sync", { method: "POST", body: "{}" });
+      pollStatus("Redis sync");
+    } catch (e) {
+      setStatus(e.message, "err");
+      setLive("err", "Redis sync failed", e.message);
+    } finally {
+      document.getElementById("syncRedis").disabled = false;
+    }
+  };
+
   document.getElementById("runOnce").onclick = async () => {
     try {
       document.getElementById("runOnce").disabled = true;
@@ -464,6 +482,7 @@
       };
       localStorage.setItem(LS.rotateTarget, target);
       payload.server_name = target === "__all__" ? null : target;
+      payload.redis_update_all = target === "__all__";
       await apiFetch("/api/schedule", {
         method: "POST",
         body: JSON.stringify(payload),

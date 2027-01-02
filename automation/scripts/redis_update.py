@@ -40,6 +40,7 @@ def set_redirect_url(url: str, server_names: list[str] | None = None) -> list[st
         servers = [s for s in servers if s.get("name") in allow]
         if not servers:
             raise RuntimeError(f"No servers matched: {server_names}")
+    failures: list[str] = []
     for s in servers:
         key = s.get("redis_key")
         if not key:
@@ -47,7 +48,6 @@ def set_redirect_url(url: str, server_names: list[str] | None = None) -> list[st
         host = s["host"]
         user = s.get("ssh_user", "root")
         name = s.get("name", host)
-        # Escape single quotes in URL for remote shell
         safe = url.replace("'", "'\"'\"'")
         cmd = _ssh_base_cmd() + [
             f"{user}@{host}",
@@ -55,8 +55,15 @@ def set_redirect_url(url: str, server_names: list[str] | None = None) -> list[st
         ]
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
         if proc.returncode != 0:
-            raise RuntimeError(f"{name}: ssh/redis failed: {proc.stderr or proc.stdout}")
+            failures.append(f"{name}: ssh/redis failed: {(proc.stderr or proc.stdout or '').strip()}")
+            continue
         logs.append(f"{name}: SET {key} OK")
+    if failures:
+        detail = "\n".join(failures)
+        ok = len(logs)
+        raise RuntimeError(
+            f"Redis update failed on {len(failures)} host(s) ({ok} OK).\n{detail}"
+        )
     return logs
 
 
