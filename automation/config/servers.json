@@ -17,6 +17,24 @@
       "vultr_id": "76777146-b9e8-47ee-9c74-3040fb62249e",
       "region": "ewr",
       "redis_key": "kakueki-tabi:branch2:url"
+    },
+    {
+      "name": "seiketsu-techo",
+      "domain": "seiketsu-techo.com",
+      "host": "108.61.7.8",
+      "ssh_user": "root",
+      "vultr_id": "864c54cb-99b6-4dca-94e8-f83d750faa63",
+      "region": "ewr",
+      "redis_key": "seiketsu-techo:branch2:url"
+    },
+    {
+      "name": "niwa-annai",
+      "domain": "niwa-annai.com",
+      "host": "207.246.88.222",
+      "ssh_user": "root",
+      "vultr_id": "acb5bc8c-bbca-45d4-a79d-d2d2460943f8",
+      "region": "ewr",
+      "redis_key": "niwa-annai:branch2:url"
     }
   ],
   "render": {
